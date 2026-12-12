@@ -9,6 +9,10 @@ Before starting: log in as `xiaoshaoning`, verify the account email, check
 whether `math.AG` needs an endorsement, and choose **CC BY 4.0** (arXiv
 licenses are irrevocable).
 
+The account can submit **2 new papers per calendar month**. Recommended split:
+use this month's two slots for sections 1 and 2; submit section 3 next month,
+after paper 1 is public.
+
 ## 1. Supersingular case
 
 Upload: `arxiv/supersingular.zip` (6 pages)

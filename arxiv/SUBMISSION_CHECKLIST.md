@@ -3,6 +3,19 @@
 The bundles are ready; the upload itself needs the author's arXiv account and,
 for a first `math.AG` submission, possibly an endorsement.
 
+## Rate limit
+
+The account can submit **2 new papers per calendar month**. Do not submit a
+placeholder or duplicate to use the quota. Recommended split:
+
+- **This month:** paper 1 (supersingular, unconditional) and paper 2 (the three
+exceptional cases).
+- **Next month:** paper 3 (finite height, conditional on the IIK port), after
+paper 1 is already public.
+
+If you prefer the companion pair 1 + 3 first, swap papers 2 and 3; the three
+uploads are independent.
+
 ## Before submitting
 
 - [ ] Log in as `xiaoshaoning`; the account email is verified.
@@ -15,11 +28,11 @@ for a first `math.AG` submission, possibly an endorsement.
 
 ## Each paper
 
-| Order | Paper | Upload | Primary | Cross-list | Status |
-|---|---|---|---|---|---|
-| 1 | Supersingular case | `supersingular.zip` | `math.AG` | `math.NT` | Unconditional |
-| 2 | Exceptional cases at `p = 5, 7` | `tate_genus_one.zip` | `math.AG` | `math.NT` | Conditional on NVW purity and basic-locus dimension inputs |
-| 3 | Finite height at `p = 2, 3` | `finite_height.zip` | `math.AG` | `math.NT` | Conditional on the IIK port to `p_g = q = 1` |
+| Order | Month | Paper | Upload | Primary | Cross-list | Status |
+|---|---|---|---|---|---|---|
+| 1 | 1 | Supersingular case | `supersingular.zip` | `math.AG` | `math.NT` | Unconditional |
+| 2 | 1 | Exceptional cases at `p = 5, 7` | `tate_genus_one.zip` | `math.AG` | `math.NT` | Conditional on NVW purity and basic-locus dimension inputs |
+| 3 | 2 | Finite height at `p = 2, 3` | `finite_height.zip` | `math.AG` | `math.NT` | Conditional on the IIK port to `p_g = q = 1` |
 
 For each paper:
 
