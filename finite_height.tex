@@ -202,7 +202,9 @@ We follow \cite[\S7,\S9]{IIK} and record, at each step, the cited input and why 
   \cite[\S7.1]{IIK}.
 \item \emph{The lift of the point.} By \cite[Thm.~7.1]{IIK}, whose proof uses only
   \cite[Cor.~7.8]{IIK}, \cite[Prop.~7.7(4)]{IIK} and Serre--Tate, there is an $\OO_K$-point
-  lifting $s$ whose Hodge filtration is the one cut out by $G$.
+  lifting $s$ whose Hodge filtration is the one cut out by $G$.  The proof also uses
+  Lemma~7.4 of \cite{IIK}, whose Clifford-algebra multiplicity and trace are stated for the
+  rank-21 $K3$ lattice; the rank-12 analogue is part of the port.
 \item \emph{The torus.} For a maximal torus $T\subset I$, \cite[Lem.~8.3]{IIK} and the
   equivariance of $i_{\crys}$ show that $T$ preserves the filtration, so $T$ acts on
   $\operatorname{End}_{\OO_K}(A)$; since the Kuga--Satake morphism is \'etale
@@ -212,10 +214,11 @@ We follow \cite[\S7,\S9]{IIK} and record, at each step, the cited input and why 
   the torus-preserving property is the second assertion of Proposition~\ref{prop:port}.
 \end{enumerate}
 
-Every step uses $p_g=1$, the Kuga--Satake correspondence, and the cited general theorems; none
-uses the $K3$ lattice or a rank-one polarization. The three lattice data enter only as
-$\mathrm{SO}(2,10)$, $\operatorname{disc}(\Lambda^\perp)=-1$ and $\dim A=2^{11}$, as recorded
-above.
+Every step uses $p_g=1$, the Kuga--Satake correspondence, and the cited general theorems.
+Apart from the $F$-crystal comparison and the rank-dependent Lemma~7.4, none uses the $K3$
+lattice or a rank-one polarization. The three lattice data enter as
+$\mathrm{SO}(2,10)$, $\operatorname{disc}(\Lambda^\perp)=-1$ and $\dim A=2^{11}$; the
+Lemma~7.4 trace computation is the remaining rank-12 check.
 \end{proof}
 
 \begin{samepage}
@@ -228,6 +231,7 @@ Input & Statement & Used in \\
 \hline
 IIK characteristic-$0$ lifting & \cite[Thm.~1.1, Thm.~1.7]{IIK} & \S\ref{sec:audit} \\
 $F$-crystal comparison & \cite[Thm.~3.4]{GY} & \S\ref{sec:audit} \\
+Rank-12 Clifford/trace & \cite[Lem.~7.4]{IIK}; open & \S\ref{sec:audit} \\
 Mazur--Ogus (CM case) & \cite{Ogu73}; Lemma~\ref{lem:unit} & \S\ref{sec:proof} \\
 Lefschetz $(1,1)$ & classical & \S\ref{sec:proof} \\
 Decoupling from BSD & \cite{KT} & \S\ref{sec:proof} \\

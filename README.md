@@ -105,7 +105,7 @@ bundles.
 
 ## Archiving
 
-The `v1.0.3` tag includes `.zenodo.json`; create the GitHub release from that
+The `v1.0.4` tag includes `.zenodo.json`; create the GitHub release from that
 tag so Zenodo can mint the DOI.
 
 ## Citation
