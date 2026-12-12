@@ -5,8 +5,9 @@ title, author, abstract, categories, comments and MSC for the submission form.
 The `*.zip` files are what you upload to arXiv (they contain the .tex only;
 arXiv compiles it).
 
-See `SUBMISSION_CHECKLIST.md` for the actionable checklist. The papers have not
-yet been submitted to arXiv.
+See `SUBMISSION_CHECKLIST.md` for the actionable checklist and
+`COPY_PASTE.md` for the exact form fields. The papers have not yet been
+submitted to arXiv.
 
 Build check: each source compiles standalone with `pdflatex` twice, no external
 files, no BibTeX (references are inline `thebibliography`). Standard packages only
