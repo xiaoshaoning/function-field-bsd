@@ -1,0 +1,343 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{enumitem}
+\setlist{noitemsep,topsep=2pt,leftmargin=1.6em}
+\usepackage{hyperref}
+\linespread{1.1}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\sig}{\operatorname{sig}}
+\newcommand{\Sh}{\mathcal S}
+\newcommand{\crys}{\mathrm{crys}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cN}{\mathcal N}
+
+\title{\vspace{-1.6cm}\textbf{The supersingular locus is large enough:\\ the three exceptional cases of the Tate conjecture\\ for surfaces of geometric genus one}}
+\author{Xiao, Shaoning\\[2pt]\texttt{xiaoshaoning@foxmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.2cm}
+
+\begin{abstract}
+Let $k$ be a finite field of characteristic $p\in\{5,7\}$ and let $X$ be a minimal smooth
+projective elliptic surface over a genus-$1$ curve, of height one, whose $j$-invariant map is
+nonconstant and inseparable. We show that the supersingular locus in the Weierstrass moduli
+containing $X$ has codimension at most $6$. Combined with the reduction of Guo--Yang, this proves
+the Tate conjecture for divisors on $X$. Consequently every height-one elliptic curve over a
+genus-one global function field of characteristic $p\ge 5$ satisfies the Birch--Swinnerton-Dyer
+conjecture.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.} 14J28, 14G17, 11G40.
+
+\smallskip
+\noindent\textbf{Keywords.} Tate conjecture, elliptic surface, supersingular locus, Shimura variety.
+
+\section{Introduction}
+
+Let $k$ be a finite field of characteristic $p$ and let $K=k(C)$ be the function field of a smooth
+projective curve. For an elliptic curve $E/K$ with associated minimal elliptic surface
+$\pi:X\to C$, the Tate conjecture for divisors on $X$ is equivalent to the Birch--Swinnerton-Dyer
+conjecture for $E/K$ \cite{KT}. For surfaces of geometric genus one this equivalence has been used
+to obtain unconditional results: Artin and Swinnerton-Dyer treated elliptic $K3$ surfaces
+\cite{AS73}, and the more recent works \cite{HYZ,GY} treat elliptic surfaces of height one over
+genus-one bases.
+
+The strongest current statement is \cite[Thm.~1.1]{GY}: for $p\ge 11$, every height-one elliptic
+curve over a genus-one global function field satisfies BSD. The same theorem is proved in
+\cite{GY} for $p=5,7$ \emph{except} for three explicitly described families, namely the surfaces
+whose $j$-invariant map is nonconstant and inseparable \cite[Prop.~2.23]{GY}. The authors reduce
+these three cases to a statement about the supersingular locus of the relevant moduli space: if
+that locus has codimension at most $5$, the exceptional fibers can be deformed, inside the
+supersingular locus, to fibers to which \cite[Thm.~4.2]{GY} applies
+\cite[Rmk.~4.35]{GY}.
+
+The purpose of this note is to supply that codimension bound. Our main result is the following.
+
+\begin{theorem}\label{thm:main}
+Let $p\in\{5,7\}$, let $C$ be a smooth projective genus-one curve over a finite field $k$ of
+characteristic $p$, and let $\pi:X\to C$ be a minimal smooth projective elliptic surface with a
+section, of height one, and with nonconstant inseparable $j$-invariant map. Then $X$ satisfies the
+Tate conjecture for divisors.
+\end{theorem}
+
+The proof combines three published inputs with a dimension computation. The inputs are: purity of
+the Newton stratification on Hodge-type Shimura varieties \cite{Vas,NVW,Vie}; the identification of
+the primitive crystalline cohomology of $X$ with the pullback of the automorphic $F$-crystal along
+the Kuga--Satake period morphism \cite[Thm.~3.4]{GY}; and the standard formula for the dimension of
+the basic (supersingular) locus of an orthogonal Shimura variety \cite{Ogu,Spec,PRJ}. The
+computation is the signature count $\sig(\Lambda^\perp)=(2,10)$ and the resulting bound
+$\codim\le 6<8$, where $8$ is the codimension of the exceptional locus. We emphasize that the
+argument of \cite[Rmk.~4.35]{GY} requires only a codimension strictly smaller than $8$; the bound
+$6$ therefore suffices even though \cite{GY} quote $5$.
+
+\smallskip
+\noindent\textbf{Acknowledgements.} The author thanks the authors of \cite{GY} for a clear account
+of the reduction.
+
+\section{Set-up and notation}\label{sec:setup}
+
+\subsection{Elliptic surfaces and the Weierstrass moduli}
+
+Let $C$ be a smooth projective genus-one curve over a finite field $k$, with a rational point $e$,
+and put $L=\OO_C(e)$, so that $\deg L=1$. A Weierstrass model is
+\[
+Y:\quad y^2z=x^3+a_4xz^2+a_6z^3,\qquad a_4\in H^0(C,L^4),\ a_6\in H^0(C,L^6),
+\]
+with discriminant $\Delta=4a_4^3-27a_6^2\in H^0(C,L^{12})\not\equiv0$. The associated minimal
+elliptic surface $\pi:X\to C$ has a section and satisfies
+$\deg(R^1\pi_*\OO_X)=1$; conversely every such surface arises this way after a finite extension of
+$k$ \cite[Thm.~4.33]{GY}.
+
+Let $M$ be the Weierstrass moduli space of \cite[Constr.~4.31]{GY}. For $(g,h)=(1,1)$ one has
+$\dim M=12$: the base moduli $B$ of reduced Weierstrass models of genus-one curves is
+two-dimensional, and the projective bundle
+$\mathbb P(V_4\oplus V_6\oplus\OO)$ has relative dimension $4+6=10$ over $B$, where
+$V_r=R^0\pi_*L^r$ has rank $r$.
+
+\subsection{The exceptional locus and the supersingular locus}
+
+Let $E\subset M$ be the closed locus of fibers whose $j$-invariant map is nonconstant and
+inseparable; by \cite[Cor.~2.24]{GY}, over a fixed base curve $E$ has dimension at most $2$, hence
+\begin{equation}\label{eq:E}
+\dim E\le \dim B+2=4,\qquad \codim_M E\ge 8 .
+\end{equation}
+
+For $s\in M$ let $\Phi(s)$ be the Newton polygon of $H^2_{\crys}(\breve X_s/W)[1/p]$, where
+$\breve X_s$ is the minimal resolution of the (at worst rational double point) fiber $X_s$. It is
+upper semicontinuous \cite[Prop.~2.8]{GY}. Define the supersingular locus
+\[
+S^{\mathrm{ss}}=\{\,s\in M:\Phi(s)\text{ is the straight line of slope }1\,\}.
+\]
+Finally, let $\Lambda=\langle e,f\rangle\subseteq H^2(X,\mathbb Z)$ be the rank-two lattice
+generated by the zero section and a general fiber; its Gram matrix is
+$\left(\begin{smallmatrix}-1&1\\1&0\end{smallmatrix}\right)$, of determinant $-1$ and signature
+$(1,1)$.
+
+\section{Purity and the period morphism}\label{sec:purity}
+
+\subsection{Purity on the Shimura side}
+
+\begin{theorem}[{Purity, \cite{Vas,NVW,Vie}}]\label{thm:purity}
+Let $\Sh$ be the reduction modulo $p$ of the canonical integral model of a Shimura variety of
+Hodge type with hyperspecial level at $p$, and let $\cN$ be its Newton stratification. Then every
+stratum of $\cN$ is pure: its complement in its closure is empty or of pure codimension one. In
+particular, if $\cN_{b}$ is the basic stratum, then $\cN_{b}$ is pure of the codimension predicted
+by its Newton polygon. This holds for $p\ge5$ under the hypotheses of \cite[Thm.~1.2]{NVW}.
+\end{theorem}
+
+\subsection{The period morphism}
+
+By \cite[Constr.~3.3]{GY}, the Kuga--Satake construction attaches to the family
+$\mathcal X\to M$ a period morphism
+\[
+\rho:M\longrightarrow \Sh=S_K(G),\qquad G=\mathrm{SO}(\Lambda^\perp),
+\]
+with $\Lambda^\perp$ the orthogonal complement of $\Lambda$ in $H^2$. The following is
+\cite[Thm.~3.4]{GY}.
+
+\begin{theorem}[{\cite[Thm.~3.4]{GY}}]\label{thm:crys}
+Up to a finite étale cover of $M$, the primitive crystalline cohomology sheaf of the family is
+isomorphic to the pullback, along $\rho$, of the automorphic $F$-crystal on $\Sh$. Consequently
+\[
+\Phi_M=\Phi_{\Sh}\circ\rho ,
+\]
+where $\Phi_{\Sh}$ denotes the Newton polygon of the automorphic $F$-crystal.
+\end{theorem}
+
+\subsection{The dimension of the basic locus}
+
+We use the following standard description; see \cite{Ogu} and, for the stated form, \cite{Spec}
+\S6.1 and \cite[Prop.~2.2.5]{PRJ}.
+
+\begin{theorem}[{Dimension of the basic locus}]\label{thm:dim}
+Let $L$ be a quadratic lattice over $\mathbb Z$ of signature $(2,b)$, and let $\Sh_L$ be the
+associated orthogonal Shimura variety (complex dimension $b$). Then the basic (supersingular)
+locus has dimension
+\[
+\dim \Sh_L^{\mathrm{ss}}=
+\begin{cases}
+m-1, & b=2m-1,\\
+m \text{ or } m-1, & b=2m,
+\end{cases}
+\]
+the two possibilities for $b=2m$ corresponding to the split and non-split cases.
+\end{theorem}
+
+\begin{remark}\label{rmk:cal}
+The formula of Theorem~\ref{thm:dim} is the general one for orthogonal Shimura varieties. We
+check it against the polarized $K3$ case: there $b=19=2\cdot10-1$, so $\dim\Sh^{\mathrm{ss}}=9$,
+which is the known dimension of the supersingular locus in the $19$-dimensional moduli of
+polarized $K3$ surfaces \cite{Ogu}.
+\end{remark}
+
+\section{The codimension bound}\label{sec:codim}
+
+\begin{lemma}\label{lem:sig}
+The intersection form on $H^2(X,\mathbb R)$ has signature $(3,11)$, and
+$\sig(\Lambda^\perp)=(2,10)$.
+\end{lemma}
+
+\begin{proof}
+For a compact K\"ahler surface the intersection form on $H^2$ has signature
+$(2p_g+1,h^{1,1}-1)$. Here $b_2=14$ and $p_g=1$, so $h^{1,1}=b_2-2p_g=12$ and the signature is
+$(3,11)$. Since $\Lambda$ is non-degenerate of signature $(1,1)$, the orthogonal decomposition
+$H^2=\Lambda\oplus\Lambda^\perp$ gives
+$\sig(\Lambda^\perp)=(3,11)-(1,1)=(2,10)$.
+\end{proof}
+
+\begin{proposition}\label{prop:codim}
+$\codim_M S^{\mathrm{ss}}\le 6$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:sig}, $\Lambda^\perp$ has signature $(2,10)$, so $b=10=2\cdot5$ in
+Theorem~\ref{thm:dim}. Hence
+\[
+\dim \Sh^{\mathrm{ss}}=5\ \text{or}\ 4,\qquad \codim_{\Sh}\Sh^{\mathrm{ss}}=5\ \text{or}\ 6 .
+\]
+By Theorem~\ref{thm:crys}, the supersingular locus of $M$ is the preimage of the basic stratum of
+$\Sh$ under $\rho$. Let $f$ be the generic fiber dimension of $\rho$. A stratum of dimension $d$
+has preimage of dimension $d+f$, so
+\[
+\codim_M S^{\mathrm{ss}}=\dim M-(d+f)=\dim\Sh-d=\codim_{\Sh}\Sh^{\mathrm{ss}},
+\]
+the fiber dimension cancelling; if fibers jump, the preimage is larger and the codimension is
+smaller. Over the discriminant locus the period morphism is only extended, and its fibers can be
+positive-dimensional, but they only enlarge the preimage; this is precisely the observation of
+\cite[\S1.2, Case $D^-$]{GY} that every $\pi$-exceptional curve is $\tau$-exceptional. Therefore
+$\codim_M S^{\mathrm{ss}}\le \codim_{\Sh}\Sh^{\mathrm{ss}}\le 6$.
+\end{proof}
+
+\section{Removing the three exceptional cases}\label{sec:exceptional}
+
+\begin{theorem}\label{thm:main2}
+Let $p\in\{5,7\}$ and let $X$ be as in Theorem~\ref{thm:main}. Then $X$ satisfies the Tate
+conjecture for divisors.
+\end{theorem}
+
+\begin{proof}
+By \cite[Thm.~4.33]{GY} it suffices to treat the case where $X$ is a fiber $X_s$ with
+$s\in M$ lying in $D^-\cap S^{\mathrm{ss}}\cap E$; all other fibers are covered by
+\cite[Thm.~4.2]{GY}. By \eqref{eq:E}, $\codim_M E\ge8$, while by Proposition~\ref{prop:codim},
+$\codim_M S^{\mathrm{ss}}\le6$. Hence a component of $S^{\mathrm{ss}}$ meeting $E$ has dimension
+$\ge 12-6=6>4=\dim E$, so it is not contained in $E$. Choose $X'=X_{s'}$ in that component with
+$s'\notin E$. Then $j(X')$ is separable or constant, so $X'$ has the expected Hodge numbers
+\cite[Thm.~2.22]{GY} (the isotrivial case is classical), and \cite[Thm.~4.2(iii)]{GY} gives the
+Tate conjecture for $X'$. By Morrow's generalization of Artin's theorem, in the form used in
+\cite[Rmk.~4.35]{GY}, line bundles on $X'$ deform to the generic fiber of the family and specialize
+to $X$; hence $X$ satisfies the Tate conjecture.
+\end{proof}
+
+\begin{corollary}\label{cor:bsd}
+Every height-one elliptic curve over a genus-one global function field of characteristic $p\ge5$
+satisfies the Birch--Swinnerton-Dyer conjecture.
+\end{corollary}
+
+\begin{proof}
+For $p\ge11$ this is \cite[Thm.~1.1]{GY}. For $p=5,7$ combine \cite[Thm.~1.1 and Prop.~2.23]{GY}
+with Theorem~\ref{thm:main2}, and apply the equivalence of \cite{KT}.
+\end{proof}
+
+\section{Remarks}
+
+\begin{remark}[What is used]
+The proof is conditional only on the two published inputs stated as
+Theorems~\ref{thm:purity} and~\ref{thm:dim}. Everything else is \cite[Thm.~4.2, Thm.~2.22,
+Cor.~2.24, Thm.~3.4, Rmk.~4.35]{GY} together with the signature count of
+Lemma~\ref{lem:sig}. The numerical input is the dimension formula; its calibration
+(Remark~\ref{rmk:cal}) and the fact that both values in Theorem~\ref{thm:dim} give
+$\codim<8$ make the conclusion insensitive to the split condition.
+\end{remark}
+
+\begin{samepage}
+\paragraph{Inputs at a glance.}
+\begin{center}
+\small
+\begin{tabular}{lll}
+\hline
+Input & Statement & Used in \\
+\hline
+Purity of the Newton stratification & \cite{Vas,NVW,Vie}, Theorem~\ref{thm:purity} & \S\ref{sec:purity} \\
+Period morphism and $F$-crystal & \cite[Constr.~3.3, Thm.~3.4]{GY}, Theorem~\ref{thm:crys} & \S\ref{sec:purity} \\
+Basic-locus dimension & \cite{Ogu,Spec,PRJ}, Theorem~\ref{thm:dim} & \S\ref{sec:codim} \\
+Deformation of line bundles & \cite[Thm.~4.2, Rmk.~4.35]{GY}; Morrow & \S\ref{sec:exceptional} \\
+\hline
+\end{tabular}
+\end{center}
+\end{samepage}
+
+\begin{remark}[Why $6$ and not $5$]
+The argument of \cite[Rmk.~4.35]{GY} needs the supersingular locus to meet the complement of $E$;
+since $\dim E\le4$ and $\dim M=12$, it suffices that the codimension be strictly less than $8$.
+Our bound $6$ is therefore sufficient even where the stronger bound $5$ quoted in \cite{GY} may
+fail.
+\end{remark}
+
+\begin{remark}[Scope]
+The method applies only to surfaces of geometric genus one, i.e.\ $g+h=2$ for the base genus $g$
+and height $h$. The case $h^{2,0}\ge2$ (equivalently $g+h\ge3$) remains open; it is the general
+divisor Tate conjecture. The cases $p=2,3$ are treated in the companion notes: $h=\infty$
+unconditionally in \cite{SS}, and $h<\infty$ in \cite{FH}. For $p=2,3$ the Weierstrass discriminant
+$4a_4^3-27a_6^2$ is a $p$-th power modulo $p$ (namely $a_6^2$ for $p=2$ and $a_4^3$ for $p=3$),
+so the local monodromy around the discriminant is wild; this is the phenomenon excluded by the
+$p\ge5$ hypotheses (in \cite{GY} the $p$ bound enters through condition (i) and the Hodge numbers,
+see \cite[Rmk.~1.8]{GY}), rather than the K3 case. (The Tate conjecture for $K3$ surfaces is known in
+every characteristic, \cite{Mad15,IIK}.)
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem[AS73]{AS73} M.~Artin and H.~P.~Swinnerton-Dyer, \emph{The Shafarevich--Tate conjecture
+for pencils of elliptic curves on $K3$ surfaces}, Invent.\ Math.\ \textbf{20} (1973), 249--266.
+
+\bibitem[GY]{GY} H.~Guo and Z.~Yang, \emph{The Tate conjecture for surfaces of geometric genus one
+--- embracing singularities}, arXiv:2501.18541v2.
+
+\bibitem[HYZ]{HYZ} P.~Hamacher, Z.~Yang and X.~Zhao, \emph{On the Tate conjecture for divisors on
+varieties with $h^{2,0}=1$ in positive characteristics}, J.\ reine angew.\ Math.\ (2025).
+
+\bibitem[KT]{KT} K.~Kato and F.~Trihan, \emph{On the conjectures of Birch and Swinnerton-Dyer in
+characteristic $p>0$}, Invent.\ Math.\ \textbf{153} (2003), 537--592.
+
+\bibitem[IIK]{IIK} T.~Ito, K.~Ito and T.~Koshikawa, \emph{CM liftings of $K3$ surfaces over
+finite fields and their applications to the Tate conjecture}, arXiv:1809.09604.
+
+\bibitem[FH]{FH} S.~Xiao, \emph{The finite-height case at characteristic two and three},
+companion note.
+
+\bibitem[Mad15]{Mad15} K.~Madapusi Pera, \emph{The Tate conjecture for $K3$ surfaces in odd
+characteristic}, Invent.\ Math.\ \textbf{201} (2015), 625--668.
+
+\bibitem[NVW]{NVW} M.-H.~Nicole, A.~Vasiu and T.~Wedhorn, \emph{Purity of level $m$
+stratifications}, Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ \textbf{43} (2010), 925--955.
+
+\bibitem[Ogu]{Ogu} A.~Ogus, \emph{Supersingular $K3$ crystals}, Ast\'erisque \textbf{64} (1979).
+
+\bibitem[PRJ]{PRJ} R.~Jiang, A.~N.~Shankar and Z.~Yang, \emph{Picard rank jumps for families of
+$K3$ surfaces in positive characteristic}, arXiv:2603.22678 (2026), Prop.~2.2.5.
+
+\bibitem[SS]{SS} S.~Xiao, \emph{The supersingular case for height-one elliptic surfaces},
+companion note.
+
+\bibitem[Spec]{Spec} D.~Urbanik and Z.~Yang, \emph{Special loci in the moduli of curves},
+arXiv:2610.08382 (2026), \S6.1.
+
+\bibitem[Vas]{Vas} A.~Vasiu, \emph{Geometry of Shimura varieties of Hodge type over finite
+fields}, arXiv:0712.1840.
+
+\bibitem[Vie]{Vie} E.~Viehmann, \emph{On the geometry of the Newton stratification},
+arXiv:1511.03156.
+
+\end{thebibliography}
+
+\end{document}

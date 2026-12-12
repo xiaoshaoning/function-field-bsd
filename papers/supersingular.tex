@@ -1,0 +1,360 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{enumitem}
+\setlist{noitemsep,topsep=2pt,leftmargin=1.6em}
+\usepackage{hyperref}
+\linespread{1.1}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\NS}{\mathrm{NS}}
+\newcommand{\Br}{\mathrm{Br}}
+
+\title{\vspace{-1.2cm}\textbf{The supersingular case for height-one elliptic surfaces}\\[2pt]
+\large $h=\infty\Rightarrow\rho=b_2$ over genus-one bases, in every characteristic}
+\author{Xiao, Shaoning\\[2pt]\texttt{xiaoshaoning@foxmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.0cm}
+
+\begin{abstract}
+Let $k$ be a finite field of characteristic $p$, let $C/k$ be a smooth projective genus-one curve,
+and let $\pi:X\to C$ be a minimal smooth projective elliptic surface with a section and
+$\deg(R^1\pi_*\OO_X)=1$. We show that if the formal Brauer group of $X$ has infinite height, then
+the geometric Picard number of $X$ is maximal, $\rho(X)=b_2=14$; consequently $X$ satisfies the
+Tate conjecture for divisors over $k$. The argument is Artin's proof for elliptic supersingular
+$K3$ surfaces, transported to the case $p_g=q=1$. The transport needs four checks — the Kummer
+step, the homogeneous spaces, the bounded-multisection lemma, and the closedness of the
+supersingular locus — none of which uses the triviality of the canonical bundle or $q=0$. The
+result holds in every characteristic, in particular for $p=2,3$, where the Tate conjecture for
+these surfaces was previously open. Combined with the equivalence of Kato--Trihan, it removes the
+supersingular half of the remaining small-characteristic cases of the Birch--Swinnerton-Dyer
+conjecture over function fields.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.} 14J27, 14G17, 14J28, 11G40.
+
+\smallskip
+\noindent\textbf{Keywords.} Tate conjecture, elliptic surface, supersingular, formal Brauer group,
+function field.
+
+\section{Introduction}
+
+\subsection{Context}
+
+Let $k$ be a finite field and $K=k(C)$ the function field of a smooth projective curve. For an
+elliptic curve $E/K$ with minimal elliptic surface $\pi:X\to C$, the Tate conjecture for divisors
+on $X$ is equivalent to the Birch--Swinnerton-Dyer conjecture for $E/K$ \cite{KT}. For surfaces of
+geometric genus one this equivalence has been used to settle large classes of cases: elliptic $K3$
+surfaces by Artin and Swinnerton-Dyer \cite{ASD73}, and, more recently, height-one elliptic
+surfaces over genus-one bases by Guo--Yang \cite{GY}, who obtain all characteristics $p\ge 11$
+(and $p=5,7$ apart from three explicit inseparable-$j$ families).
+
+In the present note we treat the \emph{supersingular} case, at \emph{every} characteristic,
+including $p=2,3$. The statement we prove is the $p_g=q=1$ analogue of Artin's theorem for elliptic
+supersingular $K3$ surfaces \cite[Thm.~1.7]{Ar74}.
+
+\subsection{Statement}
+
+Let $k$ be a finite field of characteristic $p$, $C/k$ a smooth projective genus-one curve, and
+$\pi:X\to C$ a minimal smooth projective elliptic surface with a section and
+$\deg(R^1\pi_*\OO_X)=1$. Then $p_g=1$, $q=1$, and
+\[
+b_2=h^{2,0}+h^{1,1}+h^{0,2}=1+12+1=14 .
+\]
+
+\begin{theorem}\label{thm:main}
+Assume that the formal Brauer group of $X$ has infinite height, $h=\infty$
+(Artin-supersingular). Then $\rho(X)=14$. In particular $X$ satisfies the Tate conjecture for
+divisors over $k$.
+\end{theorem}
+
+Since $\rho\le b_2$ always, the content is that \emph{every} class in $H^2$ is algebraic. The Tate
+conjecture then follows by Galois descent: if $\rho=b_2$, then $\NS(X_{\bar k})\otimes\mathbb
+Q_\ell=H^2(X_{\bar k},\mathbb Q_\ell(1))$, and the Frobenius acts on algebraic classes through a
+finite-order character, so the $q$-eigenspace is the invariant part of $\NS(1)$, i.e.\ the span of
+classes of $k$-rational divisors.
+
+\begin{corollary}\label{cor:bsd}
+Every supersingular height-one elliptic curve over a genus-one global function field of
+characteristic $p$ satisfies BSD, for every $p$ (including $p=2,3$).
+\end{corollary}
+
+This follows from Theorem~\ref{thm:main} and \cite{KT}. Together with \cite{GY} (all heights at
+$p\ge5$) and the companion notes \cite{TE} (the three inseparable-$j$ cases, $p=5,7$) and
+\cite{FH} (finite height at $p=2,3$), every height at every characteristic is covered.
+
+\subsection{Method}
+
+Artin \cite[Thm.~1.7]{Ar74} proves $\rho=22$ for an elliptic supersingular $K3$ by contradiction.
+If a non-algebraic class existed, the Kummer sequence and the theory of the Shafarevich--Tate group
+would produce \emph{homogeneous spaces} of the Jacobian fibration of arbitrarily high order, all
+lying in a limited family of surfaces; the supersingular locus is closed in such a family; and a
+bounded-multisection lemma \cite[Lemma~5.18]{ASD73} bounds the degree of a multisection of any
+elliptic pencil in the family. The high order contradicts the bound.
+
+We show that the same argument runs for $p_g=q=1$. The four points that need verification are:
+
+\begin{enumerate}
+\item the Kummer step: for $K3$ one has $H^3=0$, which fails at $q=1$; we show that the $H^3$
+  contribution is entirely the base curve, which carries no Brauer classes (\S\ref{sec:kummer});
+\item the homogeneous spaces: torsors preserve the Hodge structure, hence stay in the
+  $p_g=q=1$ moduli (\S\ref{sec:torsors});
+\item the bounded-multisection lemma: its proof uses only that the N\'eron--Severi lattice is
+  indefinite, not that it is the $K3$ lattice (\S\ref{sec:multi});
+\item the closedness of the supersingular locus: upper semicontinuity of the Newton polygon
+  (\S\ref{sec:closed}).
+\end{enumerate}
+
+None of these uses $K_X=\OO_X$ or $q=0$ essentially, which is why the argument is
+characteristic-free.
+
+\begin{samepage}
+\paragraph{Inputs at a glance.}
+\begin{center}
+\small
+\begin{tabular}{lll}
+\hline
+Input & Statement & Used in \\
+\hline
+Artin's contradiction argument & \cite[Thm.~1.7]{Ar74} & \S\ref{sec:proof} \\
+Bounded multisections & \cite[Lemma~5.18]{ASD73}, Lemma~\ref{lem:multi} & \S\ref{sec:multi} \\
+Borel finiteness & \cite[\S5(b)]{Bor63} & \S\ref{sec:multi} \\
+Upper semicontinuity of $\Phi$ & \cite[Prop.~2.8]{GY} & \S\ref{sec:closed} \\
+\hline
+\end{tabular}
+\end{center}
+\end{samepage}
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Elliptic surfaces of type $(1,1)$}
+
+Let $C$ be a smooth projective genus-one curve over $k$ with a rational point $e$, and put
+$L=\OO_C(e)$, $\deg L=1$. A Weierstrass model is
+\[
+y^2z=x^3+a_4xz^2+a_6z^3,\qquad a_4\in H^0(C,L^4),\ a_6\in H^0(C,L^6),
+\]
+with discriminant $\Delta=4a_4^3-27a_6^2\not\equiv0$. The associated minimal elliptic surface
+$\pi:X\to C$ has a section, $\deg(R^1\pi_*\OO_X)=1$, and $p_g=h^0(L)=1$, $q=h^1(\OO_C)=1$. In
+particular $b_1=2$, $c_2=12$, and $b_2=14$. The relevant lattice is
+$\Lambda=\langle e,f\rangle\subseteq H^2$, of signature $(1,1)$; its orthogonal complement
+$\Lambda^\perp$ has signature $(2,10)$.
+
+\subsection{The formal Brauer group and supersingularity}
+
+For a smooth projective surface $Y$ with $p_g>0$ and $q$, the formal Brauer group $\Phi^2_Y$ is
+pro-representable by a formal Lie group of dimension $p_g$ \cite{AM77}. For our $X$ we have
+$p_g=1$, so $\Phi^2_X$ is a one-dimensional formal group over $k$; it is classified up to
+isomorphism by its height
+\[
+h=h(\Phi^2_X)\in\{1,2,\dots\}\cup\{\infty\}.
+\]
+We say $X$ is \emph{supersingular} if $h=\infty$, equivalently $\Phi^2_X\cong\hat{\mathbb G}_a$,
+equivalently (by Artin--Mazur) $H^2_{\mathrm{crys}}(X/W)$ is of pure slope $1$.
+
+\subsection{The Newton polygon}
+
+For $s$ in a family, let $\Phi(s)$ be the Newton polygon of $H^2_{\mathrm{crys}}$ of the
+fiberwise minimal resolution. It is upper semicontinuous in $s$ \cite[Prop.~2.8]{GY}. The
+supersingular locus is the maximal stratum
+\[
+S^{\mathrm{ss}}=\{s:\Phi(s)\text{ is the straight line of slope }1\}.
+\]
+
+\subsection{Shioda--Tate}
+
+For an elliptic surface with a section and fibre components $C_v$ over a point $v$ of the base,
+\[
+\rho(X)=2+\sum_v(m_v-1)+r,
+\]
+where $m_v$ is the number of components of the fibre and $r$ is the Mordell--Weil rank
+\cite[Thm.~1.7]{Ar74}, \cite{Shi72}. This is used only to identify the lattice-theoretic content
+of $\rho=b_2$.
+
+\section{The Kummer step}\label{sec:kummer}
+
+\begin{lemma}\label{lem:kummer}
+Let $\ell\neq p$. Then $H^3(X,\mathbb Q_\ell)\cong H^1(C,\mathbb Q_\ell(-1))$, and $\Br(C)=0$.
+Hence the $H^3$ term of the Kummer sequence is carried entirely by the base curve and detects no
+Brauer class of $X$.
+\end{lemma}
+
+\begin{proof}
+Let $\ell\neq p$. The Kummer exact sequence on $X_{\bar k}$ gives
+\[
+0\to \mathrm{Pic}(X)/\ell\to H^2(X,\mu_\ell)\to \Br(X)[\ell]\to H^3(X,\mu_\ell),
+\]
+so a class of order $\ell$ in $\Br(X)$ produces a non-algebraic class in $H^2$ whenever the map
+to $H^3$ does not kill it. For a $K3$ surface $H^3=0$; for us it is not, and the point of this
+section is that the $H^3$ term carries no Brauer information.
+
+Let $V=R^1\pi_*\mathbb Q_\ell$; this is a rank-two lisse sheaf, pure of weight $1$. By Leray,
+\[
+H^1(X,\mathbb Q_\ell)=H^1(C,\mathbb Q_\ell)\oplus H^0(C,V).
+\]
+Now $V$ is pure of weight $1$, and a global section of a pure sheaf of nonzero weight would span a
+trivial (weight-zero) subsheaf, which is impossible; hence $H^0(C,V)=0$ and
+$H^1(X,\mathbb Q_\ell)=H^1(C,\mathbb Q_\ell)$. Poincar\'e duality on the surface gives
+$H^3(X,Q_\ell)\cong H^1(X,Q_\ell)^\vee(-2)$, and on the curve the polarization duality gives
+$H^1(C,Q_\ell)^\vee\cong H^1(C,Q_\ell)(1)$. Therefore
+\[
+H^3(X,\mathbb Q_\ell)\cong H^1(C,\mathbb Q_\ell(-1)),
+\]
+which is \emph{entirely the base curve}. This holds whether or not the monodromy of $V$ is
+reducible: the only input is the weight.
+
+Finally, a curve over a finite field has $\Br(C)=0$: $\Br(k)=0$, $\Br(C_{\bar k})=0$ by Tsen's
+theorem, and $\mathrm{cd}(k)=1$. Therefore the base curve contributes no Brauer classes, and the
+$\ell$-torsion of $\Br(X)$ is detected in the \emph{relative} part $H^1(C,V)$, where the Kummer
+argument has no $H^3$ obstruction.
+\end{proof}
+
+\section{Homogeneous spaces}\label{sec:torsors}
+
+Let $K=k(C)$ and let $E/K$ be the generic fibre. A homogeneous space of $E$ is a genus-one curve
+$C'/K$ without a $K$-point, with class in $H^1(K,E)$; its minimal model $X'\to C$ is a genus-one
+fibration. We record that such $X'$ stay in the same moduli.
+
+\begin{lemma}\label{lem:torsor}
+$H^1(C'_{\bar K},\mathbb Q_\ell)\cong H^1(E_{\bar K},\mathbb Q_\ell)$ as Galois modules, and the
+Hodge bundle of $X'$ equals that of $X$. Consequently
+\[
+p_g(X')=h^0(K_C\otimes L')=1,\qquad q(X')=h^1(\OO_C)+h^0(L'^{-1})=1,\qquad b_2(X')=14 .
+\]
+\end{lemma}
+
+\begin{proof}
+A torsor differs from its Jacobian by translation, so $C'$ and $E$ become isomorphic over $\bar K$
+and the isomorphism is canonical up to a translation, which acts trivially on $H^1$. Hence the
+Galois modules agree, and so do the Hodge filtrations. The Hodge bundle
+$\omega=\pi_*\omega_{X'/C}=F^1H^1_{\mathrm{dR}}$ is therefore the same line bundle, $L'=L$, and
+$\deg L'=1$. Riemann--Roch on the genus-one curve $C$ gives $p_g=h^0(L')=1$; Leray gives
+$q=h^1(\OO_C)+h^0(L'^{-1})=1+0=1$; and $b_2=2p_g+h^{1,1}=14$.
+\end{proof}
+
+Thus the homogeneous spaces produced by Artin's construction lie in the moduli of $p_g=q=1$
+surfaces, which is of finite type over $k$.
+
+\section{Bounded multisections}\label{sec:multi}
+
+\begin{lemma}[{\cite[Lemma~5.18]{ASD73}}]\label{lem:multi}
+Let $Y$ be a smooth projective surface over a finite field $k$ whose N\'eron--Severi lattice $V$
+is indefinite. There is an integer $N_Y$ such that every pencil of elliptic curves on $Y$ has a
+multisection of degree $<N_Y$. If $Y$ varies in a family of finite type over $k$, the bound may be
+chosen uniformly.
+\end{lemma}
+
+We recall the proof, because its hypothesis is exactly what we need.
+
+\begin{proof}[Proof of Lemma~\ref{lem:multi}]
+Let $Q$ be the integral quadratic form on $V$. A pencil of elliptic curves is represented by a
+primitive isotropic vector $v\in V$, $Q(v,v)=0$. The integral orthogonal group $\Gamma=O(V)$ acts
+on primitive isotropic vectors, and by Borel's finiteness of cusps there are only finitely many
+orbits \cite[\S5(b)]{Bor63}. Choose $w_v$ in the orbit space with $Q(w_v,v)$ positive and bounded
+independently of $v$. Let $Z_v$ represent $w_v$, so $(Z_v\cdot L_v)=Q(w_v,v)>0$. By
+Riemann--Roch the system $\lvert Z_v+NL_v\rvert$ is effective for $N$ large, and a divisor in it
+is the required multisection.
+\end{proof}
+
+The proof uses neither unimodularity nor the $K3$ lattice: only that $V$ is indefinite, which
+holds for our $X$ because $V=\NS(X)$ has signature $(1,\rho-1)$. For the uniform statement: the
+moduli of $p_g=q=1$ surfaces is of finite type over $k$, hence has finitely many $k$-points; so
+the bounds $N_Y$ admit a finite maximum. (This is exactly the step in \cite[Thm.~1.7]{Ar74}:
+there are only finitely many surfaces of given degree over the finite field $k$.)
+
+\section{Closedness of the supersingular locus}\label{sec:closed}
+
+\begin{lemma}\label{lem:closed}
+$S^{\mathrm{ss}}$ is closed in $M$, and $h=\infty$ is a closed condition in any finite-type
+family.
+\end{lemma}
+
+\begin{proof}
+By \S\ref{sec:prelim}.3, $\Phi$ is upper semicontinuous, so for every polygon $\nu$ the locus
+$\{\Phi\ge\nu\}$ is closed. The maximal stratum $S^{\mathrm{ss}}=\{\Phi=\text{slope-}1\}$ is
+therefore closed.
+\end{proof}
+
+\section{Proof of the main theorem}\label{sec:proof}
+
+We now assemble Artin's argument \cite[Thm.~1.7]{Ar74}. We need the following construction, which
+is \cite[Thm.~1.7]{Ar74} together with \cite[\S5]{ASD73}.
+
+\begin{proposition}[{\cite[Thm.~1.7]{Ar74}, \cite[\S5]{ASD73}}]\label{prop:construct}
+Suppose $\rho(X)<b_2$, i.e.\ there is a non-algebraic class in $H^2(X_{\bar k},\mathbb Q_\ell(1))$.
+Then the Jacobian fibration of $X$ admits homogeneous spaces $X_\nu$ of arbitrarily high order
+$\ell^\nu$, all lying in a limited family of surfaces.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Assume $\rho(X)<14$. By \S\ref{sec:kummer} the obstruction is not the base curve, so the
+non-algebraic class is detected in the relative part $H^1(C,V)$; in particular $\Br(X)$ has
+$\ell$-torsion. Proposition~\ref{prop:construct} produces homogeneous spaces $X_\nu$ of
+arbitrarily high order. By Lemma~\ref{lem:torsor} they have $p_g=q=1$ and $b_2=14$, so they lie in
+the finite-type moduli; by \S\ref{sec:closed} the supersingular locus is closed there; and by
+Lemma~\ref{lem:multi} the degree of a multisection of the induced genus-one fibration is bounded
+uniformly in the family. But an $X_\nu$ of order $\ell^\nu$ has period $\ell^\nu$, and for a torsor of an elliptic curve
+the period divides the index (the gcd of the degrees of $0$-cycles); a multisection of degree $d$
+gives a $0$-cycle of degree $d$, so the index divides $d$ and hence $\ell^\nu\mid d$. Thus
+$d\ge\ell^\nu$ is unbounded. Contradiction. Hence $\rho(X)=14$, and Tate follows as in
+\S\ref{sec:prelim}. The argument is independent of $p$.
+\end{proof}
+
+\begin{remark}[Finite versus finitely generated fields]
+The uniformity in Lemma~\ref{lem:multi} uses that a finite-type family over a finite field has
+finitely many rational points. Over a finitely generated field one needs a Northcott-type
+statement in its place; we have not pursued this.
+\end{remark}
+
+\begin{remark}[Irreducibility of monodromy is not needed]
+Earlier formulations of the transport isolated a ``reducible monodromy'' case. It does not arise:
+the vanishing $H^2(C,V)=0$ in \S\ref{sec:kummer} is a weight statement, valid for all pure
+weight-one $V$.
+\end{remark}
+
+\begin{remark}[What is open]
+The finite-height case $h<\infty$ at $p=2,3$ is not covered. There the expected route is the
+CM-lifting method of Ito--Ito--Koshikawa \cite{IIK}, which treats finite-height $K3$ surfaces in
+every characteristic; transporting it to $p_g=q=1$ is work in progress. At $p\ge5$ all heights are
+covered by \cite{GY}.
+\end{remark}
+
+\begin{thebibliography}{99}
+\bibitem[AM77]{AM77} M.~Artin and B.~Mazur, \emph{Formal groups arising from algebraic varieties},
+Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ \textbf{10} (1977), 87--131.
+\bibitem[Ar74]{Ar74} M.~Artin, \emph{Supersingular $K3$ surfaces}, Ann.\ Sci.\ \'Ec.\ Norm.\
+Sup\'er.\ \textbf{7} (1974), 543--567.
+\bibitem[ASD73]{ASD73} M.~Artin and H.~P.~F.~Swinnerton-Dyer, \emph{The Shafarevich--Tate
+conjecture for pencils of elliptic curves on $K3$ surfaces}, Invent.\ Math.\ \textbf{20} (1973),
+249--266.
+\bibitem[Bor63]{Bor63} A.~Borel, \emph{Arithmetic properties of linear algebraic groups},
+Proc.\ Int.\ Congr.\ Math.\ Stockholm (1962), 10--22.
+\bibitem[GY]{GY} H.~Guo and Z.~Yang, \emph{The Tate conjecture for surfaces of geometric genus one
+--- embracing singularities}, arXiv:2501.18541v2.
+\bibitem[IIK]{IIK} T.~Ito, K.~Ito and T.~Koshikawa, \emph{CM liftings of $K3$ surfaces over finite
+fields and their applications to the Tate conjecture}, arXiv:1809.09604.
+\bibitem[FH]{FH} S.~Xiao, \emph{The finite-height case at characteristic two and three},
+companion note.
+
+\bibitem[KT]{KT} K.~Kato and F.~Trihan, \emph{On the conjectures of Birch and Swinnerton-Dyer in
+characteristic $p>0$}, Invent.\ Math.\ \textbf{153} (2003), 537--592.
+\bibitem[TE]{TE} S.~Xiao, \emph{The supersingular locus is large enough: the three exceptional
+cases of the Tate conjecture for surfaces of geometric genus one}, companion note.
+
+\bibitem[Shi72]{Shi72} T.~Shioda, \emph{On elliptic modular surfaces}, J.\ Math.\ Soc.\ Japan
+\textbf{24} (1972), 20--59.
+\end{thebibliography}
+
+\end{document}

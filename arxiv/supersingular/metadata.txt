@@ -1,0 +1,24 @@
+Title: The supersingular case for height-one elliptic surfaces
+
+Author: Xiao, Shaoning
+Email: xiaoshaoning@foxmail.com
+
+Primary category: math.AG
+Cross-list: math.NT
+
+Comments: 6 pages. Companion to the finite-height note; together they cover all heights at p=2,3.
+MSC: 14J27, 14G17, 14J28, 11G40
+
+Abstract (plain text for the arXiv form):
+Let k be a finite field of characteristic p, let C/k be a smooth projective genus-one curve,
+and let X -> C be a minimal smooth projective elliptic surface with a section and deg(R^1 pi_*
+O_X)=1. We show that if the formal Brauer group of X has infinite height, then the geometric
+Picard number of X is maximal, rho(X)=b_2=14; consequently X satisfies the Tate conjecture for
+divisors over k. The argument is Artin's proof for elliptic supersingular K3 surfaces,
+transported to the case p_g=q=1. The transport needs four checks -- the Kummer step, the
+homogeneous spaces, the bounded-multisection lemma, and the closedness of the supersingular
+locus -- none of which uses the triviality of the canonical bundle or q=0. The result holds in
+every characteristic, in particular for p=2,3, where the Tate conjecture for these surfaces was
+previously open. Combined with the equivalence of Kato-Trihan, it removes the supersingular
+half of the remaining small-characteristic cases of the Birch and Swinnerton-Dyer conjecture
+over function fields.

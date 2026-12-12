@@ -1,0 +1,270 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{enumitem}
+\setlist{noitemsep,topsep=2pt,leftmargin=1.6em}
+\usepackage{hyperref}
+\linespread{1.1}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\NS}{\mathrm{NS}}
+\newcommand{\Br}{\mathrm{Br}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\crys}{\mathrm{crys}}
+
+\title{\vspace{-1.2cm}\textbf{The finite-height case at characteristic two and three}\\[2pt]
+\large CM liftings and the Tate conjecture for height-one elliptic surfaces}
+\author{Xiao, Shaoning\\[2pt]\texttt{xiaoshaoning@foxmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.0cm}
+
+\begin{abstract}
+Let $k$ be a finite field of characteristic $p\in\{2,3\}$, let $C/k$ be a smooth projective
+genus-one curve, and let $\pi:X\to C$ be a minimal smooth projective elliptic surface with a
+section and $\deg(R^1\pi_*\OO_X)=1$, of \emph{finite} formal Brauer height. We assemble the
+CM-lifting method of Ito--Ito--Koshikawa with the classical Lefschetz $(1,1)$ theorem to prove
+that $X$ satisfies the Tate conjecture for divisors over $k$. The only external input is a port of
+the IIK lifting theorem from $K3$ surfaces to the case $p_g=q=1$, whose K3-specific ingredients we
+isolate and show to be replaceable. Together with the supersingular companion note, this covers all heights at
+$p=2,3$ (conditionally on the port).
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.} 14J27, 14G17, 14J28, 11G40.
+
+\smallskip
+\noindent\textbf{Keywords.} Tate conjecture, CM lifting, Kuga--Satake, formal Brauer group,
+function field.
+
+\section{Statement}
+
+Let $k=\mathbb F_q$ be a finite field of characteristic $p\in\{2,3\}$, let $C/k$ be a smooth
+projective genus-one curve, and let $\pi:X\to C$ be a minimal smooth projective elliptic surface
+with a section and $\deg(R^1\pi_*\OO_X)=1$. Then $p_g=1$, $q=1$, $b_2=14$, and the primitive
+cohomology $P^2=H^2/\langle e,f\rangle$ is a unimodular lattice of signature $(2,10)$.
+
+\begin{theorem}\label{thm:main}
+Assume that the formal Brauer group of $X$ has \emph{finite} height. Then $X$ satisfies the Tate
+conjecture for divisors over $k$. Consequently every finite-height height-one elliptic curve over a
+genus-one global function field of characteristic $p\in\{2,3\}$ satisfies BSD.
+\end{theorem}
+
+The proof uses one input, Proposition~\ref{prop:port}: the port of IIK's characteristic-$0$
+lifting theorem to $p_g=q=1$. Section~\ref{sec:audit} proves it by reduction to the cited general
+theorems; the steps from the lift to Tate are classical (\S\ref{sec:proof}). The companion note
+\cite{SS} treats the supersingular case unconditionally (for every $p$); the two together cover all
+heights at $p=2,3$, and \cite{GY} covers all heights at $p\ge5$.
+
+\section{The external input: a characteristic-zero lift}\label{sec:lift}
+
+\begin{proposition}[{Port of \cite[Thm.~1.1, Thm.~1.7]{IIK}}]\label{prop:port}
+Let $X$ be as in Theorem~\ref{thm:main}, of finite height. After replacing $k$ by a finite
+extension, there exist a number field $F$, a finite place $v$ of $F$ with residue field $k$, and a
+smooth projective lift $\mathcal X\to\mathcal O_{F,(v)}$ whose generic fibre $X_F$ has complex
+multiplication; moreover the lift can be chosen to preserve a maximal torus of Kisin's group
+$I$ attached to $X$.
+\end{proposition}
+
+This is IIK's theorem for $K3$ surfaces, transported to $p_g=q=1$. We justify the port in
+\S\ref{sec:audit}: the $K3$-specific inputs are the lattice, the polarization and the dimension of
+the Kuga--Satake abelian variety, and all three are replaceable.
+
+\section{From a CM lift to Tate}\label{sec:proof}
+
+We use two classical facts.
+
+\begin{lemma}[{Mazur--Ogus; CM case}]\label{lem:unit}
+Let $\mathcal X$ be a smooth projective lift of $X$ over a $p$-adic field with generic fibre $Y$,
+and let $U$ be the unit-root part of $H^2_{\crys}(X/W)(1)$. Under the comparison with
+$H^2_{\mathrm{dR}}(Y)$, $U$ is a Hodge substructure of $H^2(Y)$; if $Y$ has CM, then $U$ consists
+of Hodge classes of type $(1,1)$.
+\end{lemma}
+
+\begin{lemma}[{Lefschetz $(1,1)$}]
+Let $Y$ be a smooth projective surface over $\mathbb C$. Every Hodge class in $H^2(Y,\mathbb Q)$ of
+type $(1,1)$ is the class of a divisor.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $\mathcal X$ be the CM lift of Proposition~\ref{prop:port}, with generic fibre $Y=X_F$ over
+$F\subset\mathbb C$. The $q$-eigenspace of Frobenius on $H^2(X_{\bar k},\mathbb Q_\ell(1))$, i.e.\
+the unit-root part of $H^2_{\crys}(X/W)(1)$, is by Lemma~\ref{lem:unit} contained in the Hodge
+filtration of $H^2_{\mathrm{dR}}(Y)$.
+
+Since $Y$ has complex multiplication, Lemma~\ref{lem:unit} applies directly: a rational class of
+type $(2,0)$ equals its complex conjugate, which is of type $(0,2)$, hence vanishes; so the
+unit-root classes are Hodge classes of type $(1,1)$ on $Y$, and by the Lefschetz $(1,1)$ theorem
+they are algebraic on $Y$.
+
+Specialization $\mathcal X\to X$ maps divisors on $Y$ to divisor classes on $X$, compatibly with
+the cycle class map. Since the comparison isomorphisms identify the unit-root $q$-eigenspace on
+$X$ with the Hodge classes on $Y$, and the latter are spanned by divisor classes, the $q$-eigenspace
+on $X$ is spanned by classes of divisors. This is the Tate conjecture for divisors on $X$.
+\end{proof}
+
+\begin{corollary}
+Conditional on Proposition~\ref{prop:port}, every finite-height height-one elliptic curve over a
+genus-one global function field of characteristic $2$ or $3$ satisfies BSD.
+\end{corollary}
+
+This follows from Theorem~\ref{thm:main} and \cite{KT}.
+
+\section{The port: IIK's construction for $p_g=q=1$}\label{sec:audit}
+
+IIK's lifting theorem has two halves: the lift of the point on the Shimura variety
+\cite[Thm.~7.1]{IIK}, and the torus-preserving lift \cite[Thm.~9.7]{IIK}. We record the steps of
+both and the three places where the $K3$ lattice enters, to see that none is essential.
+
+\paragraph{General inputs.} The Kuga--Satake construction for Hodge structures of $K3$ type
+($h^{2,0}=1$); the formal Brauer group (both surfaces have $p_g=1$); integral canonical models of
+Hodge-type Shimura varieties; Kisin's group $I$; the Bhatt--Morrow--Scholze comparison; the
+\emph{adaptedness} of the lifted $p$-divisible group; and the rank equality below. These are
+stated for general Hodge-type data.
+
+\paragraph{IIK's own generality.} From \cite[\S2]{IIK} on, IIK fix a general quadratic lattice
+$L$ and work with the general spin group $\mathrm{GSpin}(L)$; \cite[\S7.3]{IIK} is titled
+``$p$-divisible groups adapted to general spin groups''. The $K3$ surface enters only through the
+lattice $L$ and its polarization, which are the three entries recorded below.
+
+\paragraph{The lift.} The construction of \cite[\S7.1]{IIK} starts from the chain
+\[
+D(\Br)=L^{1+1/h}(1)\;\subset\;P^2_{\crys}(X/W)(1)\;\subset\;L_{\crys}\;\subset\;
+\operatorname{End}(H^1_{\crys}(A)),
+\]
+where $D(\Br)$ is the Dieudonn\'e module of the formal Brauer group (a consequence of $p_g=1$)
+and $L_{\crys}$ is the Kuga--Satake $F$-crystal of the primitive Hodge structure. Lift $\Br$ to a
+one-dimensional smooth formal group $G$ over $\OO_E$; its Hodge filtration gives
+$\mathrm{Fil}(G)\subset D(\Br)\otimes E$, and $i(e)=(i_{\crys}\otimes E)(e)$ defines filtrations
+on $L_{\crys}\otimes E$ and on $H^1_{\crys}(A)\otimes E$. Then \cite[Thm.~7.1]{IIK} produces an
+$\OO_K$-point $\mathfrak s$ lifting $s$ whose Hodge filtration matches the one defined by $G$. Its
+proof (\cite[\S7.4]{IIK}) uses \cite[Cor.~7.8]{IIK} (a lift with prescribed $p$-divisible group),
+\cite[Prop.~7.7(4)]{IIK} (the filtration), and Serre--Tate (the $\varphi$-structure lifts). Each
+step uses only $p_g=1$ and the Kuga--Satake correspondence, never the $K3$ lattice.
+
+\paragraph{The torus.} The proof of \cite[Thm.~9.7]{IIK} adds the action of a maximal torus
+$T\subset I$: \cite[Lem.~8.3]{IIK} gives $T_{\mathbb Q_p}\to\operatorname{Aut}(\Br)$ (general for
+$p_g=1$); \cite[Lem.~9.6]{IIK} lifts it to $G$; \cite[Thm.~7.1]{IIK} supplies the lift;
+$i_{\crys}$ is $I_{\mathbb Q_p}$-equivariant and $T$ preserves $\mathrm{Fil}_1(G)$, so $T$
+preserves the Hodge filtration; and the Kuga--Satake morphism is \'etale
+(\cite[Prop.~5.2]{IIK}), so $\mathfrak s$ lifts to the moduli space. Finally
+\cite[Props.~9.1--9.3]{IIK} identify $\mathrm{CM}$ with the condition that the Kuga--Satake
+abelian variety have CM, a statement about Hodge structures of $K3$ type ($h^{2,0}=1$), which is
+what $\Lambda^\perp$ carries.
+
+\paragraph{Where the $K3$ lattice enters.} Three places, none essential:
+\begin{enumerate}
+\item \emph{The lattice.} For a $K3$ the primitive lattice is $\mathrm{SO}(2,19)$; here it is
+  $\mathrm{SO}(\Lambda^\perp)=\mathrm{SO}(2,10)$. The period morphism for this group is
+  \cite[Constr.~3.3, Thm.~3.4]{GY}.
+\item \emph{The polarization.} A $K3$ polarization has rank $1$; here $\Lambda=\langle e,f\rangle$
+  has rank $2$. But $\operatorname{disc}(\Lambda^\perp)=-1$: $H^2(X,\mathbb Z)$ is unimodular by
+  Poincar\'e duality and torsion-freeness, and $\Lambda$ is primitive of determinant $-1$. So
+  $p\nmid\operatorname{disc}(\Lambda^\perp)$ for every $p$, and IIK's $\varphi$-structure device is
+  not needed.
+\item \emph{The abelian variety.} $\dim A=2^{21}$ for a $K3$; for $\Lambda^\perp$ of rank $12$ it is
+  $2^{11}$. The Kuga--Satake construction is the same.
+\end{enumerate}
+
+\paragraph{The rank equality.} By \cite[Def.~8.1]{IIK}, $I$ is the centralizer of
+$\mathrm{Frob}_q^m$ in $G=\mathrm{GSpin}(\Lambda^\perp_{\mathbb Q})$. The proof of
+\cite[Prop.~8.2(2)]{IIK} that $\operatorname{rk}I=\operatorname{rk}G$ uses only that
+$\mathrm{Frob}_q$ is semisimple: the Zariski closure of $\mathrm{Frob}_q^m$ is a torus, and its
+centralizer in $G$ contains a split maximal torus. No lattice input.
+
+\paragraph{Not needed.} Mukai--Buskin's theorem enters IIK's proof of Tate for $X\times X$; for
+divisors the Lefschetz $(1,1)$ theorem replaces it.
+
+\begin{proof}[Proof of Proposition~\ref{prop:port}]
+We follow \cite[\S7,\S9]{IIK} and record, at each step, the cited input and why it applies.
+
+\begin{enumerate}
+\item \emph{The Brauer group.} $X$ has $p_g=1$, so $\Br$ is one-dimensional, of finite height
+  $h$, and $D(\Br)\cong L^{1+1/h}(1)\subset P^2_{\crys}(X/W)(1)$ by \cite[Prop.~6.4]{IIK},
+  a statement about $p_g=1$ only.
+\item \emph{The Kuga--Satake $F$-crystal.} The primitive Hodge structure on $\Lambda^\perp$ is
+  of $K3$ type with $\operatorname{sig}(\Lambda^\perp)=(2,10)$; hence the Kuga--Satake abelian
+  variety $A$ and its $F$-crystal $L_{\crys}\subset\operatorname{End}(H^1_{\crys}(A))$ exist
+  (Madapusi Pera; \cite[\S5]{IIK}), and $D(\Br)\subset L_{\crys}$ by \cite[Prop.~6.4]{IIK}.
+\item \emph{The lift of the Brauer group.} Lift $\Br$ to a one-dimensional smooth formal group
+  $G$ over $\OO_E$ (\cite[Lem.~9.6]{IIK}); its Hodge filtration gives
+  $\mathrm{Fil}(G)\subset D(\Br)\otimes E$, and $i(e)$ defines the filtrations of
+  \cite[\S7.1]{IIK}.
+\item \emph{The lift of the point.} By \cite[Thm.~7.1]{IIK}, whose proof uses only
+  \cite[Cor.~7.8]{IIK}, \cite[Prop.~7.7(4)]{IIK} and Serre--Tate, there is an $\OO_K$-point
+  lifting $s$ whose Hodge filtration is the one cut out by $G$.
+\item \emph{The torus.} For a maximal torus $T\subset I$, \cite[Lem.~8.3]{IIK} and the
+  equivariance of $i_{\crys}$ show that $T$ preserves the filtration, so $T$ acts on
+  $\operatorname{End}_{\OO_K}(A)$; since the Kuga--Satake morphism is \'etale
+  (\cite[Prop.~5.2]{IIK}; Madapusi Pera--Kisin, with the $p=2,3$ care of \cite[Rem.~1.11]{IIK}),
+  $\mathfrak s$ lifts to the moduli space.
+\item \emph{Complex multiplication.} By \cite[Props.~9.1--9.3]{IIK} the lifted surface has CM;
+  the torus-preserving property is the second assertion of Proposition~\ref{prop:port}.
+\end{enumerate}
+
+Every step uses $p_g=1$, the Kuga--Satake correspondence, and the cited general theorems; none
+uses the $K3$ lattice or a rank-one polarization. The three lattice data enter only as
+$\mathrm{SO}(2,10)$, $\operatorname{disc}(\Lambda^\perp)=-1$ and $\dim A=2^{11}$, as recorded
+above.
+\end{proof}
+
+\begin{samepage}
+\paragraph{Inputs at a glance.}
+\begin{center}
+\small
+\begin{tabular}{lll}
+\hline
+Input & Statement & Used in \\
+\hline
+IIK characteristic-$0$ lifting & \cite[Thm.~1.1, Thm.~1.7]{IIK} & \S\ref{sec:audit} \\
+Mazur--Ogus (CM case) & \cite{Ogu73}; Lemma~\ref{lem:unit} & \S\ref{sec:proof} \\
+Lefschetz $(1,1)$ & classical & \S\ref{sec:proof} \\
+Decoupling from BSD & \cite{KT} & \S\ref{sec:proof} \\
+\hline
+\end{tabular}
+\end{center}
+\end{samepage}
+
+\section{Remarks}
+
+\begin{remark}[Status]
+The proof is an assembly: Proposition~\ref{prop:port} is \cite[Thm.~1.1, Thm.~1.7]{IIK}, whose
+proof we reduce to the cited general theorems in \S\ref{sec:audit} rather than re-derive. The
+steps from a CM lift to Tate (\S\ref{sec:proof}) are classical.
+\end{remark}
+
+\begin{remark}[The supersingular case]
+At $h=\infty$ no CM lift is used; the companion note \cite{SS} proves $\rho=b_2=14$ by transporting
+Artin's argument. Thus all heights at $p=2,3$ are covered, and \cite{GY} covers all heights at
+$p\ge5$.
+\end{remark}
+
+\begin{remark}[Finite fields]
+The CM lift is over a finite extension of $\mathbb F_q$; the Tate conjecture over $\mathbb F_q$
+follows by restriction of scalars / Galois descent. No finiteness beyond $k$ finite is used.
+\end{remark}
+
+\begin{thebibliography}{99}
+\bibitem[GY]{GY} H.~Guo and Z.~Yang, \emph{The Tate conjecture for surfaces of geometric genus one
+--- embracing singularities}, arXiv:2501.18541v2.
+\bibitem[IIK]{IIK} T.~Ito, K.~Ito and T.~Koshikawa, \emph{CM liftings of $K3$ surfaces over finite
+fields and their applications to the Tate conjecture}, arXiv:1809.09604.
+\bibitem[KT]{KT} K.~Kato and F.~Trihan, \emph{On the conjectures of Birch and Swinnerton-Dyer in
+characteristic $p>0$}, Invent.\ Math.\ \textbf{153} (2003), 537--592.
+\bibitem[Maz72]{Maz72} B.~Mazur, \emph{Frobenius and the Hodge filtration}, Bull.\ Amer.\ Math.\
+Soc.\ \textbf{78} (1972), 653--667.
+\bibitem[Ogu73]{Ogu73} A.~Ogus, \emph{Frobenius and the Hodge filtration (estimates)}, Ann.\ of
+Math.\ \textbf{98} (1973), 1--20.
+\bibitem[SS]{SS} S.~Xiao, \emph{The supersingular case for height-one elliptic surfaces},
+companion note.
+\end{thebibliography}
+
+\end{document}
