@@ -7,7 +7,6 @@ Primary category: math.AG
 Cross-list: math.NT
 
 Comments: 6 pages; supplies the three cases left open for p=5,7 by Guo-Yang, whose theorem covers p>=11.
-(whose theorem covers p>=11).
 MSC: 14J27, 14G17, 11G40
 
 Abstract (plain text for the arXiv form):
@@ -15,5 +14,6 @@ Let k be a finite field of characteristic p in {5,7} and let X be a minimal smoo
 elliptic surface over a genus-1 curve, of height one, whose j-invariant map is nonconstant and
 inseparable. We show that the supersingular locus in the Weierstrass moduli containing X has
 codimension at most 6. Combined with the reduction of Guo-Yang, this proves the Tate conjecture
-for divisors on X. Consequently every height-one elliptic curve over a genus-1 global function
-field of characteristic p >= 5 satisfies the Birch and Swinnerton-Dyer conjecture.
+for divisors on X; together with Guo-Yang's p >= 11 theorem, it shows that every height-one
+elliptic curve over a genus-1 global function field of characteristic p >= 5 satisfies the
+Birch and Swinnerton-Dyer conjecture.
