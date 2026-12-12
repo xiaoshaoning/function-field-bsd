@@ -164,7 +164,8 @@ what $\Lambda^\perp$ carries.
 \begin{enumerate}
 \item \emph{The lattice.} For a $K3$ the primitive lattice is $\mathrm{SO}(2,19)$; here it is
   $\mathrm{SO}(\Lambda^\perp)=\mathrm{SO}(2,10)$. The period morphism for this group is
-  \cite[Constr.~3.3, Thm.~3.4]{GY}.
+  \cite[Constr.~3.3, Thm.~3.4]{GY}; the same theorem replaces IIK's K3-specific
+  $F$-crystal comparison \cite[Prop.~6.4]{IIK}.
 \item \emph{The polarization.} A $K3$ polarization has rank $1$; here $\Lambda=\langle e,f\rangle$
   has rank $2$. But $\operatorname{disc}(\Lambda^\perp)=-1$: $H^2(X,\mathbb Z)$ is unimodular by
   Poincar\'e duality and torsion-freeness, and $\Lambda$ is primitive of determinant $-1$. So
@@ -188,12 +189,13 @@ We follow \cite[\S7,\S9]{IIK} and record, at each step, the cited input and why 
 
 \begin{enumerate}
 \item \emph{The Brauer group.} $X$ has $p_g=1$, so $\Br$ is one-dimensional, of finite height
-  $h$, and $D(\Br)\cong L^{1+1/h}(1)\subset P^2_{\crys}(X/W)(1)$ by \cite[Prop.~6.4]{IIK},
-  a statement about $p_g=1$ only.
+  $h$, and $D(\Br)\cong L^{1+1/h}(1)\subset P^2_{\crys}(X/W)(1)$ by $p_g=1$
+  (cf.\ \cite[\S6.3]{IIK}).
 \item \emph{The Kuga--Satake $F$-crystal.} The primitive Hodge structure on $\Lambda^\perp$ is
   of $K3$ type with $\operatorname{sig}(\Lambda^\perp)=(2,10)$; hence the Kuga--Satake abelian
   variety $A$ and its $F$-crystal $L_{\crys}\subset\operatorname{End}(H^1_{\crys}(A))$ exist
-  (Madapusi Pera; \cite[\S5]{IIK}), and $D(\Br)\subset L_{\crys}$ by \cite[Prop.~6.4]{IIK}.
+  (Madapusi Pera; \cite[\S5]{IIK}), and $D(\Br)\subset L_{\crys}$ by \cite[Thm.~3.4]{GY},
+  the rank-twelve analogue of \cite[Prop.~6.4]{IIK}.
 \item \emph{The lift of the Brauer group.} Lift $\Br$ to a one-dimensional smooth formal group
   $G$ over $\OO_E$ (\cite[Lem.~9.6]{IIK}); its Hodge filtration gives
   $\mathrm{Fil}(G)\subset D(\Br)\otimes E$, and $i(e)$ defines the filtrations of
@@ -225,6 +227,7 @@ above.
 Input & Statement & Used in \\
 \hline
 IIK characteristic-$0$ lifting & \cite[Thm.~1.1, Thm.~1.7]{IIK} & \S\ref{sec:audit} \\
+$F$-crystal comparison & \cite[Thm.~3.4]{GY} & \S\ref{sec:audit} \\
 Mazur--Ogus (CM case) & \cite{Ogu73}; Lemma~\ref{lem:unit} & \S\ref{sec:proof} \\
 Lefschetz $(1,1)$ & classical & \S\ref{sec:proof} \\
 Decoupling from BSD & \cite{KT} & \S\ref{sec:proof} \\
