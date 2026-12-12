@@ -1,0 +1,34 @@
+{
+  "title": "Function-field BSD: three preprints on Tate for height-one elliptic surfaces and BSD over function fields",
+  "description": "<p>Three preprints by Shaoning Xiao on the Tate conjecture for divisors on height-one genus-one elliptic surfaces and the Birch and Swinnerton-Dyer conjecture over function fields.</p><ol><li><strong>The supersingular case for height-one elliptic surfaces.</strong> If the formal Brauer group has infinite height, the geometric Picard number is maximal, rho(X) = b_2 = 14; this is unconditional in every characteristic.</li><li><strong>The supersingular locus is large enough: the three exceptional cases of the Tate conjecture for surfaces of geometric genus one.</strong> For p = 5, 7, the supersingular locus in the Weierstrass moduli has codimension at most 6; combined with Guo-Yang this proves Tate for the three exceptional cases. The result is conditional on the published NVW purity and basic-locus dimension inputs stated in the paper.</li><li><strong>The finite-height case at characteristic two and three: CM liftings and the Tate conjecture.</strong> CM lifting plus Lefschetz (1,1) proves Tate for divisors at p = 2, 3, conditional on a port of the Ito-Ito-Koshikawa lifting theorem to p_g = q = 1.</li></ol><p>LaTeX sources, compiled PDFs, and arXiv submission bundles are included. Source repository: <a href=\"https://github.com/xiaoshaoning/function-field-bsd\">https://github.com/xiaoshaoning/function-field-bsd</a>.</p><p>The papers and documentation are licensed CC BY 4.0; <code>arxiv/check_submission.py</code> is MIT.</p>",
+  "creators": [
+    {
+      "name": "Xiao, Shaoning",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "keywords": [
+    "Tate conjecture",
+    "Birch and Swinnerton-Dyer conjecture",
+    "elliptic surfaces",
+    "function fields",
+    "supersingular",
+    "CM lifting",
+    "positive characteristic"
+  ],
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-12",
+  "version": "1.0.1",
+  "language": "eng",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/xiaoshaoning/function-field-bsd",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "Version 1.0.1 archives the three preprints together with the Zenodo metadata file. The papers are licensed CC BY 4.0; arxiv/check_submission.py is MIT."
+}

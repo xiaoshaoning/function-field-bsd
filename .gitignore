@@ -7,5 +7,7 @@
 *.fdb_latexmk
 __pycache__/
 _arxiv_check/
+*.swp
+*.swo
 .DS_Store
 Thumbs.db

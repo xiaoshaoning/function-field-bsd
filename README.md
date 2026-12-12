@@ -103,6 +103,11 @@ The papers have not been submitted to arXiv. The submission checklist is in
 `arxiv/SUBMISSION_CHECKLIST.md`; `python arxiv/check_submission.py` verifies the
 bundles.
 
+## Archiving
+
+The `v1.0.1` tag includes `.zenodo.json`; create the GitHub release from that
+tag so Zenodo can mint the DOI.
+
 ## Citation
 
 See `CITATION.cff`. The individual preprints are listed above.
