@@ -7,7 +7,7 @@ authors:
     given-names: Shaoning
     email: xiaoshaoning@foxmail.com
 date-released: "2026-12-12"
-version: "1.0.4"
+version: "1.0.5"
 license: "CC-BY-4.0"
 repository-code: "https://github.com/xiaoshaoning/function-field-bsd"
 url: "https://github.com/xiaoshaoning/function-field-bsd"
