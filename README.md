@@ -99,9 +99,13 @@ their abstracts and input tables.
 
 ## Status
 
-The papers have not been submitted to arXiv. The submission checklist is in
-`arxiv/SUBMISSION_CHECKLIST.md`; `python arxiv/check_submission.py` verifies the
-bundles.
+The three arXiv bundles are submission-ready. `python arxiv/check_submission.py`
+prints `PASS` for all three papers and `submission-ready` (verified 2026-12-13).
+
+They have **not** been uploaded. Submission requires the author's arXiv account,
+acceptance of arXiv's irrevocable license, and — for a first `math.AG`
+submission — possibly an endorsement. The upload order is recorded in
+`arxiv/SUBMISSION_CHECKLIST.md`.
 
 ## Archiving
 

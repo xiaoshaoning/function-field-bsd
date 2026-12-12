@@ -3,6 +3,10 @@
 The bundles are ready; the upload itself needs the author's arXiv account and,
 for a first `math.AG` submission, possibly an endorsement.
 
+**Verified 2026-12-13:** `python arxiv/check_submission.py` prints
+`PASS finite_height`, `PASS supersingular`, `PASS tate_genus_one`, and
+`submission-ready`. No arXiv identifiers exist yet.
+
 ## Rate limit
 
 The account can submit **2 new papers per calendar month**. Do not submit a
@@ -20,9 +24,9 @@ uploads are independent.
 
 - [ ] Log in as `xiaoshaoning`; the account email is verified.
 - [ ] Check whether `math.AG` requires an endorsement for this account.
-- [ ] Run `python arxiv/check_submission.py`; it must print
+- [x] Run `python arxiv/check_submission.py`; it prints
       `PASS finite_height`, `PASS supersingular`, `PASS tate_genus_one`, and
-      `submission-ready`.
+      `submission-ready` (2026-12-13).
 - [ ] Decide the arXiv license. arXiv licenses are irrevocable. Choosing
       CC BY 4.0 matches this repository's `LICENSE` for the papers.
 
