@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use these preprints, please cite this repository or the individual papers."
+title: "Function-field BSD: three papers"
+type: manuscript
+authors:
+  - family-names: Xiao
+    given-names: Shaoning
+    email: xiaoshaoning@foxmail.com
+date-released: "2026-12-12"
+version: "1.0"
+license: "CC-BY-4.0"
+repository-code: "https://github.com/xiaoshaoning/function-field-bsd"
+url: "https://github.com/xiaoshaoning/function-field-bsd"
+abstract: >-
+  Three preprints on the Tate conjecture for divisors on height-one genus-one
+  elliptic surfaces and the Birch--Swinnerton-Dyer conjecture over function
+  fields: the unconditional supersingular case, the three exceptional cases at
+  p = 5, 7, and the finite-height case at p = 2, 3 via CM liftings.
+keywords:
+  - Birch--Swinnerton-Dyer conjecture
+  - Tate conjecture
+  - elliptic surfaces
+  - function fields
+  - supersingular
+  - CM lifting

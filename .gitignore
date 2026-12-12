@@ -2,6 +2,9 @@
 *.log
 *.out
 *.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
 __pycache__/
 _arxiv_check/
 .DS_Store
