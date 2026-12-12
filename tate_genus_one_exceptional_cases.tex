@@ -18,6 +18,7 @@
 \newcommand{\crys}{\mathrm{crys}}
 \newcommand{\OO}{\mathcal O}
 \newcommand{\cN}{\mathcal N}
+\newcommand{\disc}{\operatorname{disc}}
 
 \title{\vspace{-1.6cm}\textbf{The supersingular locus is large enough:\\ the three exceptional cases of the Tate conjecture\\ for surfaces of geometric genus one}}
 \author{Xiao, Shaoning\\[2pt]\texttt{xiaoshaoning@foxmail.com}}
@@ -195,13 +196,27 @@ $H^2=\Lambda\oplus\Lambda^\perp$ gives
 $\sig(\Lambda^\perp)=(3,11)-(1,1)=(2,10)$.
 \end{proof}
 
+\begin{lemma}\label{lem:unimodular}
+The lattice \(\Lambda^\perp\) is unimodular; in particular
+\(\disc(\Lambda^\perp)=\pm1\) is prime to \(p\).
+\end{lemma}
+
+\begin{proof}
+The intersection form on \(H^2(X,\mathbb Z)/\mathrm{tors}\) is unimodular by Poincar\'e
+duality.  The classes \(e,f\) are primitive, since \(e\cdot f=1\), and their Gram
+matrix has determinant \(-1\).  Hence \(\Lambda=\langle e,f\rangle\) is a direct
+summand of \(H^2(X,\mathbb Z)/\mathrm{tors}\), and its orthogonal complement in a
+unimodular lattice is unimodular.
+\end{proof}
+
 \begin{proposition}\label{prop:codim}
 $\codim_M S^{\mathrm{ss}}\le 6$.
 \end{proposition}
 
 \begin{proof}
 By Lemma~\ref{lem:sig}, $\Lambda^\perp$ has signature $(2,10)$, so $b=10=2\cdot5$ in
-Theorem~\ref{thm:dim}. Hence
+Theorem~\ref{thm:dim}.  By Lemma~\ref{lem:unimodular}, $\Lambda^\perp$ is
+unimodular, so the discriminant hypothesis of the basic-locus theorem is satisfied. Hence
 \[
 \dim \Sh^{\mathrm{ss}}=5\ \text{or}\ 4,\qquad \codim_{\Sh}\Sh^{\mathrm{ss}}=5\ \text{or}\ 6 .
 \]
@@ -252,7 +267,8 @@ with Theorem~\ref{thm:main2}, and apply the equivalence of \cite{KT}.
 
 \begin{remark}[What is used]
 The proof is conditional only on the two published inputs stated as
-Theorems~\ref{thm:purity} and~\ref{thm:dim}. Everything else is \cite[Thm.~4.2, Thm.~2.22,
+Theorems~\ref{thm:purity} and~\ref{thm:dim}.  The discriminant hypothesis of the
+latter is Lemma~\ref{lem:unimodular}. Everything else is \cite[Thm.~4.2, Thm.~2.22,
 Cor.~2.24, Thm.~3.4, Rmk.~4.35]{GY} together with the signature count of
 Lemma~\ref{lem:sig}. The numerical input is the dimension formula; its calibration
 (Remark~\ref{rmk:cal}) and the fact that both values in Theorem~\ref{thm:dim} give
@@ -270,6 +286,7 @@ Input & Statement & Used in \\
 Purity of the Newton stratification & \cite{Vas,NVW,Vie}, Theorem~\ref{thm:purity} & \S\ref{sec:purity} \\
 Period morphism and $F$-crystal & \cite[Constr.~3.3, Thm.~3.4]{GY}, Theorem~\ref{thm:crys} & \S\ref{sec:purity} \\
 Basic-locus dimension & \cite{Ogu,Spec,PRJ}, Theorem~\ref{thm:dim} & \S\ref{sec:codim} \\
+Unimodularity of $\Lambda^\perp$ & Lemma~\ref{lem:unimodular} & \S\ref{sec:codim} \\
 Deformation of line bundles & \cite[Thm.~4.2, Rmk.~4.35]{GY}; Morrow & \S\ref{sec:exceptional} \\
 \hline
 \end{tabular}
