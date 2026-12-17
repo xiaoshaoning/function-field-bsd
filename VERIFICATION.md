@@ -146,6 +146,8 @@ Paper 1–2 conclusions, not yet the implication from *only* the cited outside
 papers: the paper-local fields listed in bold still need either formalisation
 or explicit acceptance as hypotheses.
 
+See `LEAN_PACKAGES.md` for a survey of existing Lean algebraic-geometry packages and why none eliminates the remaining local geometric inputs.
+
 ## External mathematical inputs not in Mathlib
 
 The following published results are used by the papers and are **not**
