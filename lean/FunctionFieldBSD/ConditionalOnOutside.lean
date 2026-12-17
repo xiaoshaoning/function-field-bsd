@@ -28,9 +28,13 @@ namespace FunctionFieldBSD.ConditionalOnOutside
 
 /-! ## Paper 1 -/
 
+/-- Abstract one-dimensional formal group, carrying only its height. -/
+structure AbstractFormalGroup where
+  height : ENat
+
 /-- Underlying data for Paper 1's conditional proof. -/
 structure Paper1Data (Surface : Type*) where
-  Supersingular : Surface → Prop
+  formalGroup : Surface → AbstractFormalGroup
   b2 : Surface → ℕ
   rho : Surface → ℕ
   Tate : Surface → Prop
@@ -41,6 +45,14 @@ structure Paper1Data (Surface : Type*) where
   period : Surface → ℕ
   index : Surface → ℕ
   multisectionDegree : Surface → ℕ
+
+/-- Height of the formal Brauer group. -/
+def Paper1Data.formalHeight (D : Paper1Data Surface) (X : Surface) : ENat :=
+  (D.formalGroup X).height
+
+/-- A surface is supersingular when the formal Brauer group has infinite height. -/
+def Paper1Data.Supersingular (D : Paper1Data Surface) (X : Surface) : Prop :=
+  D.formalHeight X = ⊤
 
 /-- Paper 1 hypotheses that are standard or follow from cited outside papers. -/
 structure Paper1Outside (Surface : Type*) (D : Paper1Data Surface) where
@@ -63,16 +75,12 @@ structure Paper1Outside (Surface : Type*) (D : Paper1Data Surface) where
 The supersingularity/Jacobian statement is reduced to equality of formal
 Brauer heights (`h_jacobian_height`), matching the content of `lem:jacobian`. -/
 structure Paper1Local (Surface : Type*) (D : Paper1Data Surface) where
-  /-- Height of the formal Brauer group (∞ is `⊤`). -/
-  formalHeight : Surface → ENat
-  h_supersingular_iff : ∀ X : Surface,
-    D.Supersingular X ↔ formalHeight X = ⊤
   h_kummer_ℓ : ∀ X : Surface, D.rho X < D.b2 X →
     ∃ (ℓ : ℕ) (k : KummerLinearModel), 2 ≤ ℓ
   h_kummer_br : ∀ (X : Surface) (ℓ : ℕ) (k : KummerLinearModel),
     (∃ c : Fin k.n → ℚ, k.kummer c ≠ 0) → D.BrauerTorsion X ℓ
-  h_jacobian_height : ∀ X : Surface,
-    formalHeight (D.jacobian X) = formalHeight X
+  h_jacobian_group : ∀ X : Surface,
+    D.formalGroup (D.jacobian X) = D.formalGroup X
 
 /-- The uniform bounded-multisection statement is derived from the per-surface
 bound and the finite parametrization of the family. -/
@@ -122,14 +130,22 @@ theorem paper1_kummer_of_standard {Surface : Type*}
   obtain ⟨ℓ, k, hℓ⟩ := L.h_kummer_ℓ X hlt
   exact ⟨ℓ, hℓ, L.h_kummer_br X ℓ k k.exists_nonzero_class⟩
 
+/-- Passing to the Jacobian minimal model preserves the formal Brauer height. -/
+theorem paper1_jacobian_height {Surface : Type*}
+    (D : Paper1Data Surface) (L : Paper1Local Surface D) :
+    ∀ X : Surface, D.formalHeight (D.jacobian X) = D.formalHeight X := by
+  intro X
+  unfold Paper1Data.formalHeight
+  rw [L.h_jacobian_group X]
+
 /-- Supersingularity is invariant under the Jacobian minimal model, derived
 from equality of formal Brauer heights. -/
 theorem paper1_supersingular_jacobian_of_height {Surface : Type*}
     (D : Paper1Data Surface) (L : Paper1Local Surface D) :
     ∀ X : Surface, D.Supersingular X ↔ D.Supersingular (D.jacobian X) := by
   intro X
-  rw [L.h_supersingular_iff X, L.h_supersingular_iff (D.jacobian X),
-    L.h_jacobian_height X]
+  unfold Paper1Data.Supersingular
+  rw [paper1_jacobian_height D L X]
 
 /-- Assemble the full `Paper1Setup` from its outside and local parts. -/
 def paper1SetupOf {Surface : Type*} (D : Paper1Data Surface)

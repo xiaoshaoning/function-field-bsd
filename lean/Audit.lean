@@ -47,6 +47,7 @@ public import FunctionFieldBSD
 #print axioms FunctionFieldBSD.ConditionalOnOutside.paper2_main_outside_local
 #print axioms FunctionFieldBSD.kummer_nonzero_image
 #print axioms FunctionFieldBSD.finrank_eq_of_equiv_prod_subsingleton
+#print axioms FunctionFieldBSD.ConditionalOnOutside.paper1_jacobian_height
 #print axioms FunctionFieldBSD.ConditionalOnOutside.paper1_supersingular_jacobian_of_height
 #print axioms FunctionFieldBSD.ConditionalOnOutside.paper2_codim_transfer_of_fiber
 #print axioms FunctionFieldBSD.exists_not_mem_of_finrank_lt

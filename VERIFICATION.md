@@ -120,7 +120,7 @@ following separates external inputs from paper-local geometric inputs.
 | `h_kato_trihan` | outside paper: Kato–Trihan |
 | `h_kummer_ℓ` + `h_kummer_br` | **paper-local geometric core** split into existence of a `KummerLinearModel` and the identification “nonzero Kummer image ⇒ `Br(X)[ℓ]`”; the linear-algebra existence is proved in Lean by `paper1_kummer_of_standard` |
 | `h_artin_construct` | outside input: Artin Thm. 1.7 / ASD §5, plus supersingularity of torsors |
-| `h_jacobian_height` + `formalHeight`/`h_supersingular_iff` | **paper-local** `lem:jacobian` reduced to equality of formal Brauer heights; `h_supersingular_jacobian` is derived in Lean |
+| `h_jacobian_group` | **paper-local** `lem:jacobian` reduced to equality of abstract formal Brauer groups; height equality and `h_supersingular_jacobian` are derived in Lean (`paper1_jacobian_height`, `paper1_supersingular_jacobian_of_height`) |
 | — | `TorsorInFamily` is now defined as equality of Jacobian models, so `h_torsor_jacobian` is no longer an independent local hypothesis |
 | `h_per_surface_bound` + `familySize`/`familySurj`/`h_family_surj` | outside input: ASD Lemma 5.18 + Borel §5(b) + Artin Lemma 1.6 (per-surface bound) plus finite parametrization of the limited family; the uniform maximum is derived in Lean by `paper1_uniform_bound_of_finite_family` |
 | `h_period_dvd_index` | standard torsor period–index divisibility |
