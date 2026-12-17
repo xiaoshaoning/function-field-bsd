@@ -49,6 +49,8 @@ structure Paper1Setup (Surface : Type*) where
   period : Surface → ℕ
   index : Surface → ℕ
   multisectionDegree : Surface → ℕ
+  /-- `Br(X)` has nonzero `ℓ`-torsion (the output of the Kummer step). -/
+  BrauerTorsion : Surface → ℕ → Prop
   /-- `ρ ≤ b₂` always. -/
   h_rho_le_b2 : ∀ X : Surface, rho X ≤ b2 X
   /-- `ρ = b₂` implies the Tate conjecture for divisors (Galois descent). -/
@@ -63,12 +65,15 @@ structure Paper1Setup (Surface : Type*) where
   /-- Torsors in the Jacobian fibration have the same Jacobian fibration. -/
   h_torsor_jacobian : ∀ X Y : Surface, TorsorInFamily Y X →
     jacobian Y = jacobian X
-  /-- Kummer + Artin's construction (Proposition `prop:construct`): for a
-  supersingular surface with non-maximal Picard number there is an integer
-  `ℓ ≥ 2` and homogeneous spaces of every order `ℓ^ν`, all lying in a limited
-  family. -/
-  h_construct : ∀ X : Surface, Supersingular X → rho X < b2 X →
-    ∃ ℓ : ℕ, 2 ≤ ℓ ∧ ∀ ν : ℕ, ∃ Y : Surface,
+  /-- Kummer step (`lem:kummer`): a non-maximal Picard number produces
+  nonzero `ℓ`-torsion in `Br(X)` for some prime `ℓ ≥ 2`. -/
+  h_kummer : ∀ X : Surface, rho X < b2 X →
+    ∃ ℓ : ℕ, 2 ≤ ℓ ∧ BrauerTorsion X ℓ
+  /-- Artin's construction (Proposition `prop:construct`): for a
+  supersingular surface with `ℓ`-torsion in `Br`, there are homogeneous
+  spaces of every order `ℓ^ν`, all lying in a limited family. -/
+  h_artin_construct : ∀ (X : Surface) (ℓ : ℕ), Supersingular X → 2 ≤ ℓ →
+    BrauerTorsion X ℓ → ∀ ν : ℕ, ∃ Y : Surface,
       InFamily Y ∧ TorsorInFamily Y X ∧ period Y = ℓ ^ ν
   /-- Uniform bound on multisection degrees in the limited family of
   supersingular surfaces (Lemma `lem:multi` + `lem:closed`). -/
@@ -95,7 +100,8 @@ theorem paper1_main {Surface : Type*} (S : Paper1Setup Surface)
   by_contra hT
   have hne : S.rho X ≠ S.b2 X := fun h => hT (S.h_tate_of_max X h)
   have hlt : S.rho X < S.b2 X := lt_of_le_of_ne (S.h_rho_le_b2 X) hne
-  obtain ⟨ℓ, hℓ, hfam⟩ := S.h_construct X hX hlt
+  obtain ⟨ℓ, hℓ, hbr⟩ := S.h_kummer X hlt
+  have hfam := S.h_artin_construct X ℓ hX hℓ hbr
   obtain ⟨N, hN⟩ := S.h_uniform_bound
   obtain ⟨ν, hν⟩ := exists_pow_gt hℓ N
   obtain ⟨Y, hYfam, hYtorsor, hYperiod⟩ := hfam ν
@@ -139,6 +145,13 @@ structure Paper2Setup (Moduli : Type*) where
   S : Set Moduli
   E : Set Moduli
   dim : Set Moduli → ℕ
+  dimSh : ℕ
+  basicDim : ℕ
+  h_dimSh : dimSh = 10
+  h_basicDim : basicDim = 5 ∨ basicDim = 4
+  /-- The extended period morphism cancels the generic fibre dimension, so
+  `codim_M S ≤ dim Sh - dim basic` (Proposition `prop:codim`). -/
+  h_codim_transfer : 12 - dim S ≤ dimSh - basicDim
   s0 : Moduli
   Tate : Moduli → Prop
   SameComponent : Moduli → Moduli → Prop
@@ -164,6 +177,13 @@ structure Paper2Setup (Moduli : Type*) where
   point `s1` in the same component of `S^{ss}` propagates to `s0`. -/
   h_deform : ∀ s0 s1 : Moduli, s0 ∈ S → s0 ∈ E → s1 ∈ S → s1 ∉ E →
     SameComponent s0 s1 → Tate s1 → Tate s0
+
+/-- Paper 2, Proposition `prop:codim`: the codimension of `S` in the
+`12`-dimensional moduli is at most `6`. -/
+theorem paper2_codim_M {Moduli : Type*} (P : Paper2Setup Moduli) :
+    12 - P.dim P.S ≤ 6 :=
+  paper2_codim_bound (P.dim P.S) P.basicDim P.dimSh P.h_dimSh P.h_basicDim
+    P.h_codim_transfer
 
 /-- The dimension step of Theorem `thm:main2`: a component of `S^ss` through
 `E` is not contained in `E`. -/

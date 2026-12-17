@@ -37,6 +37,7 @@ public import FunctionFieldBSD
 #print axioms FunctionFieldBSD.ConditionalSkeleton.paper1_main
 #print axioms FunctionFieldBSD.ConditionalSkeleton.paper1_bsd
 #print axioms FunctionFieldBSD.ConditionalSkeleton.paper2_codim_bound
+#print axioms FunctionFieldBSD.ConditionalSkeleton.paper2_codim_M
 #print axioms FunctionFieldBSD.ConditionalSkeleton.paper2_main
 #print axioms FunctionFieldBSD.ConditionalSkeleton.paper3_main
 #print axioms FunctionFieldBSD.ConditionalSkeleton.paper3_bsd
