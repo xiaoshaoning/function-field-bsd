@@ -54,3 +54,4 @@ public import FunctionFieldBSD
 #print axioms FunctionFieldBSD.KummerLinearModel.exists_nonzero_class
 #print axioms FunctionFieldBSD.ConditionalOnOutside.paper1_kummer_of_standard
 #print axioms FunctionFieldBSD.ConditionalOnOutside.paper1_uniform_bound_of_finite_family
+#print axioms FunctionFieldBSD.ConditionalOnOutside.paper2_component_dim_of_equidim

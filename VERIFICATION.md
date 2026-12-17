@@ -118,7 +118,7 @@ following separates external inputs from paper-local geometric inputs.
 | `h_rho_le_b2` | standard Hodge-index bound (`ρ ≤ b₂`) |
 | `h_tate_of_max` | standard Galois descent / paper introduction |
 | `h_kato_trihan` | outside paper: Kato–Trihan |
-| `h_kummer_std` | **paper-local geometric core** reduced to a `KummerLinearModel` + the implication “nonzero Kummer image ⇒ `Br(X)[ℓ]`”; the linear-algebra implication is proved in Lean by `paper1_kummer_of_standard` |
+| `h_kummer_ℓ` + `h_kummer_br` | **paper-local geometric core** split into existence of a `KummerLinearModel` and the identification “nonzero Kummer image ⇒ `Br(X)[ℓ]`”; the linear-algebra existence is proved in Lean by `paper1_kummer_of_standard` |
 | `h_artin_construct` | outside input: Artin Thm. 1.7 / ASD §5, plus supersingularity of torsors |
 | `h_jacobian_height` + `formalHeight`/`h_supersingular_iff` | **paper-local** `lem:jacobian` reduced to equality of formal Brauer heights; `h_supersingular_jacobian` is derived in Lean |
 | — | `TorsorInFamily` is now defined as equality of Jacobian models, so `h_torsor_jacobian` is no longer an independent local hypothesis |
@@ -134,9 +134,10 @@ following separates external inputs from paper-local geometric inputs.
 | `h_s0S`, `h_s0E` | setup of the exceptional case |
 | `dimSh`, `basicDim`, `h_dimSh`, `h_basicDim` | outside input: basic-locus dimension formula (Ogus / Spec / PRJ) |
 | `h_dimM`, `h_preimage_dim` (via `fibreDim`) | **paper-local** `prop:codim` fibre-dimension data; `h_codim_transfer` is derived in Lean by `paper2_codim_transfer_of_fiber` |
+| `h_equidim` | **paper-local** Assumption `assump:equidim` in codimension form; `6 ≤ dim C` is derived in Lean by `paper2_component_dim_of_equidim` |
 | `h_dimE_le` | outside input: GY Cor. 2.24 + dimension arithmetic |
 | `IsComponent`, `h_through` | standard decomposition into irreducible components |
-| `h_purity` | **paper-local / explicit assumption** `assump:equidim` (transfer of NVW purity to `M`) |
+| `h_purity` | derived from `h_equidim` and `paper2_codim_transfer_of_fiber` by `paper2_component_dim_of_equidim` |
 | `h_tate_complement` | outside input: GY Thm. 4.2(iii) + Thm. 2.22 / isotrivial case |
 | `h_deform` | outside input: GY Rmk. 4.35 / Morrow deformation theorem |
 

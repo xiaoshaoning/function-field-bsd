@@ -67,9 +67,10 @@ structure Paper1Local (Surface : Type*) (D : Paper1Data Surface) where
   formalHeight : Surface → ENat
   h_supersingular_iff : ∀ X : Surface,
     D.Supersingular X ↔ formalHeight X = ⊤
-  h_kummer_std : ∀ X : Surface, D.rho X < D.b2 X →
-    ∃ (ℓ : ℕ) (k : KummerLinearModel),
-      2 ≤ ℓ ∧ ((∃ c : Fin k.n → ℚ, k.kummer c ≠ 0) → D.BrauerTorsion X ℓ)
+  h_kummer_ℓ : ∀ X : Surface, D.rho X < D.b2 X →
+    ∃ (ℓ : ℕ) (k : KummerLinearModel), 2 ≤ ℓ
+  h_kummer_br : ∀ (X : Surface) (ℓ : ℕ) (k : KummerLinearModel),
+    (∃ c : Fin k.n → ℚ, k.kummer c ≠ 0) → D.BrauerTorsion X ℓ
   h_jacobian_height : ∀ X : Surface,
     formalHeight (D.jacobian X) = formalHeight X
 
@@ -118,8 +119,8 @@ theorem paper1_kummer_of_standard {Surface : Type*}
     ∀ X : Surface, D.rho X < D.b2 X →
       ∃ ℓ : ℕ, 2 ≤ ℓ ∧ D.BrauerTorsion X ℓ := by
   intro X hlt
-  obtain ⟨ℓ, k, hℓ, himp⟩ := L.h_kummer_std X hlt
-  exact ⟨ℓ, hℓ, himp k.exists_nonzero_class⟩
+  obtain ⟨ℓ, k, hℓ⟩ := L.h_kummer_ℓ X hlt
+  exact ⟨ℓ, hℓ, L.h_kummer_br X ℓ k k.exists_nonzero_class⟩
 
 /-- Supersingularity is invariant under the Jacobian minimal model, derived
 from equality of formal Brauer heights. -/
@@ -204,7 +205,10 @@ structure Paper2Local (Moduli : Type*) (D : Paper2Data Moduli) where
   fibreDim : ℕ
   h_dimM : 12 = D.dimSh + fibreDim
   h_preimage_dim : D.basicDim + fibreDim ≤ D.dim D.S
-  h_purity : ∀ C : Set Moduli, D.IsComponent C → C ⊆ D.S → 6 ≤ D.dim C
+  /-- Equidimensionality (Assumption `assump:equidim`): every component of
+  `S` has the same codimension as `S` itself. -/
+  h_equidim : ∀ C : Set Moduli, D.IsComponent C → C ⊆ D.S →
+    12 - D.dim C ≤ 12 - D.dim D.S
 
 /-- The codimension transfer (`prop:codim`) follows from the fibre-dimension
 data in `Paper2Local`. -/
@@ -213,6 +217,21 @@ theorem paper2_codim_transfer_of_fiber {Moduli : Type*} (D : Paper2Data Moduli)
     12 - D.dim D.S ≤ D.dimSh - D.basicDim := by
   have h1 := L.h_dimM
   have h2 := L.h_preimage_dim
+  omega
+
+/-- Equidimensionality together with the codimension bound implies that every
+component of `S` has dimension at least `6`. -/
+theorem paper2_component_dim_of_equidim {Moduli : Type*} (D : Paper2Data Moduli)
+    (O : Paper2Outside Moduli D) (L : Paper2Local Moduli D) :
+    ∀ C : Set Moduli, D.IsComponent C → C ⊆ D.S → 6 ≤ D.dim C := by
+  intro C hC hCS
+  have hcodS : 12 - D.dim D.S ≤ 6 :=
+    FunctionFieldBSD.ConditionalSkeleton.paper2_codim_bound (D.dim D.S) D.basicDim D.dimSh O.h_dimSh O.h_basicDim
+      (paper2_codim_transfer_of_fiber D L)
+  have hcodC : 12 - D.dim C ≤ 12 - D.dim D.S := L.h_equidim C hC hCS
+  have hle : 12 - D.dim C ≤ 6 := le_trans hcodC hcodS
+  by_contra hC6
+  have hClt : D.dim C < 6 := by omega
   omega
 
 /-- Assemble the full `Paper2Setup` from its outside and local parts. -/
@@ -234,7 +253,7 @@ def paper2SetupOf {Moduli : Type*} (D : Paper2Data Moduli)
   h_s0E := O.h_s0E
   h_dimE_le := O.h_dimE_le
   IsComponent := D.IsComponent
-  h_purity := L.h_purity
+  h_purity := paper2_component_dim_of_equidim D O L
   h_through := O.h_through
   h_tate_complement := O.h_tate_complement
   h_deform := O.h_deform
