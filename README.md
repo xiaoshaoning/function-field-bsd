@@ -149,7 +149,7 @@ submission — possibly an endorsement. The upload order is recorded in
 
 ## Archiving
 
-The `v1.0.5` tag includes `.zenodo.json`; create the GitHub release from that
+The `v1.0.6` tag includes `.zenodo.json`; create the GitHub release from that
 tag so Zenodo can mint the DOI.
 
 ## Citation
