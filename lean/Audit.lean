@@ -33,6 +33,7 @@ public import FunctionFieldBSD
 #print axioms FunctionFieldBSD.paper2_exceptional_locus_avoided
 #print axioms FunctionFieldBSD.paper3_k3_data_replacements
 #print axioms FunctionFieldBSD.paper3_rank_twelve_clifford_package
+#print axioms FunctionFieldBSD.ConditionalSkeleton.paper1_torsor_supersingular
 #print axioms FunctionFieldBSD.ConditionalSkeleton.paper1_main
 #print axioms FunctionFieldBSD.ConditionalSkeleton.paper1_bsd
 #print axioms FunctionFieldBSD.ConditionalSkeleton.paper2_codim_bound

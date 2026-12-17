@@ -42,6 +42,10 @@ structure Paper1Setup (Surface : Type*) where
   /-- Membership in the limited family of surfaces produced by Artin's
   construction. -/
   InFamily : Surface → Prop
+  /-- Minimal model of the Jacobian fibration of a surface. -/
+  jacobian : Surface → Surface
+  /-- `Y` is a torsor (homogeneous space) in the Jacobian fibration of `X`. -/
+  TorsorInFamily : Surface → Surface → Prop
   period : Surface → ℕ
   index : Surface → ℕ
   multisectionDegree : Surface → ℕ
@@ -51,16 +55,24 @@ structure Paper1Setup (Surface : Type*) where
   h_tate_of_max : ∀ X : Surface, rho X = b2 X → Tate X
   /-- Kato--Trihan: Tate for divisors implies BSD over the function field. -/
   h_kato_trihan : ∀ X : Surface, Tate X → BSD X
+  /-- Artin Lemma 1.8 (`lem:jacobian`): passing to the minimal model of the
+  Jacobian fibration preserves supersingularity (equivalently, the formal
+  Brauer group). -/
+  h_supersingular_jacobian : ∀ X : Surface,
+    Supersingular X ↔ Supersingular (jacobian X)
+  /-- Torsors in the Jacobian fibration have the same Jacobian fibration. -/
+  h_torsor_jacobian : ∀ X Y : Surface, TorsorInFamily Y X →
+    jacobian Y = jacobian X
   /-- Kummer + Artin's construction (Proposition `prop:construct`): for a
   supersingular surface with non-maximal Picard number there is an integer
   `ℓ ≥ 2` and homogeneous spaces of every order `ℓ^ν`, all lying in a limited
   family. -/
   h_construct : ∀ X : Surface, Supersingular X → rho X < b2 X →
     ∃ ℓ : ℕ, 2 ≤ ℓ ∧ ∀ ν : ℕ, ∃ Y : Surface,
-      InFamily Y ∧ period Y = ℓ ^ ν
-  /-- Uniform bound on multisection degrees in the limited family
-  (Lemma `lem:multi` + finite type over a finite field). -/
-  h_uniform_bound : ∃ N : ℕ, ∀ Y : Surface, InFamily Y →
+      InFamily Y ∧ TorsorInFamily Y X ∧ period Y = ℓ ^ ν
+  /-- Uniform bound on multisection degrees in the limited family of
+  supersingular surfaces (Lemma `lem:multi` + `lem:closed`). -/
+  h_uniform_bound : ∃ N : ℕ, ∀ Y : Surface, InFamily Y → Supersingular Y →
     0 < multisectionDegree Y ∧ multisectionDegree Y < N
   /-- Period divides the index of an elliptic torsor. -/
   h_period_dvd_index : ∀ Y : Surface, period Y ∣ index Y
@@ -68,8 +80,16 @@ structure Paper1Setup (Surface : Type*) where
   index divides `d`. -/
   h_index_dvd_degree : ∀ Y : Surface, index Y ∣ multisectionDegree Y
 
-/-- Paper 1, the period--index contradiction in the proof of Theorem
-`thm:main`, formalised conditionally on `Paper1Setup`. -/
+/-- Paper 1, derivation of supersingularity of all torsors from
+`lem:jacobian` (Artin Lemma 1.8). -/
+theorem paper1_torsor_supersingular {Surface : Type*} (S : Paper1Setup Surface)
+    {X Y : Surface} (hX : S.Supersingular X) (hT : S.TorsorInFamily Y X) :
+    S.Supersingular Y := by
+  have hA : S.Supersingular (S.jacobian X) :=
+    (S.h_supersingular_jacobian X).mp hX
+  have hJac : S.jacobian Y = S.jacobian X := S.h_torsor_jacobian X Y hT
+  exact (S.h_supersingular_jacobian Y).mpr (hJac ▸ hA)
+
 theorem paper1_main {Surface : Type*} (S : Paper1Setup Surface)
     (X : Surface) (hX : S.Supersingular X) : S.Tate X := by
   by_contra hT
@@ -78,8 +98,10 @@ theorem paper1_main {Surface : Type*} (S : Paper1Setup Surface)
   obtain ⟨ℓ, hℓ, hfam⟩ := S.h_construct X hX hlt
   obtain ⟨N, hN⟩ := S.h_uniform_bound
   obtain ⟨ν, hν⟩ := exists_pow_gt hℓ N
-  obtain ⟨Y, hYfam, hYperiod⟩ := hfam ν
-  obtain ⟨hdpos, hdlt⟩ := hN Y hYfam
+  obtain ⟨Y, hYfam, hYtorsor, hYperiod⟩ := hfam ν
+  have hYsup : S.Supersingular Y :=
+    paper1_torsor_supersingular S hX hYtorsor
+  obtain ⟨hdpos, hdlt⟩ := hN Y hYfam hYsup
   have hdvd : S.period Y ∣ S.multisectionDegree Y :=
     period_dvd_multisection_degree (S.h_period_dvd_index Y) (S.h_index_dvd_degree Y)
   have hle : S.period Y ≤ S.multisectionDegree Y := Nat.le_of_dvd hdpos hdvd
