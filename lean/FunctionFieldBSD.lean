@@ -14,4 +14,4 @@ list of external mathematical inputs that are not formalised in Mathlib.
 -/
 module
 
-public import FunctionFieldBSD.ConditionalSkeleton
+public import FunctionFieldBSD.ConditionalOnOutside
