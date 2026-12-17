@@ -36,7 +36,6 @@ structure Paper1Data (Surface : Type*) where
   BSD : Surface → Prop
   InFamily : Surface → Prop
   jacobian : Surface → Surface
-  TorsorInFamily : Surface → Surface → Prop
   BrauerTorsion : Surface → ℕ → Prop
   period : Surface → ℕ
   index : Surface → ℕ
@@ -49,7 +48,7 @@ structure Paper1Outside (Surface : Type*) (D : Paper1Data Surface) where
   h_kato_trihan : ∀ X : Surface, D.Tate X → D.BSD X
   h_artin_construct : ∀ (X : Surface) (ℓ : ℕ), D.Supersingular X → 2 ≤ ℓ →
     D.BrauerTorsion X ℓ → ∀ ν : ℕ, ∃ Y : Surface,
-      D.InFamily Y ∧ D.TorsorInFamily Y X ∧ D.period Y = ℓ ^ ν
+      D.InFamily Y ∧ D.jacobian Y = D.jacobian X ∧ D.period Y = ℓ ^ ν
   h_uniform_bound : ∃ N : ℕ, ∀ Y : Surface, D.InFamily Y → D.Supersingular Y →
     0 < D.multisectionDegree Y ∧ D.multisectionDegree Y < N
   h_period_dvd_index : ∀ Y : Surface, D.period Y ∣ D.index Y
@@ -67,8 +66,6 @@ structure Paper1Local (Surface : Type*) (D : Paper1Data Surface) where
     ∃ ℓ : ℕ, 2 ≤ ℓ ∧ D.BrauerTorsion X ℓ
   h_jacobian_height : ∀ X : Surface,
     formalHeight (D.jacobian X) = formalHeight X
-  h_torsor_jacobian : ∀ X Y : Surface, D.TorsorInFamily Y X →
-    D.jacobian Y = D.jacobian X
 
 /-- Supersingularity is invariant under the Jacobian minimal model, derived
 from equality of formal Brauer heights. -/
@@ -90,7 +87,7 @@ def paper1SetupOf {Surface : Type*} (D : Paper1Data Surface)
   BSD := D.BSD
   InFamily := D.InFamily
   jacobian := D.jacobian
-  TorsorInFamily := D.TorsorInFamily
+  TorsorInFamily := fun Y X => D.jacobian Y = D.jacobian X
   BrauerTorsion := D.BrauerTorsion
   period := D.period
   index := D.index
@@ -99,7 +96,7 @@ def paper1SetupOf {Surface : Type*} (D : Paper1Data Surface)
   h_tate_of_max := O.h_tate_of_max
   h_kato_trihan := O.h_kato_trihan
   h_supersingular_jacobian := paper1_supersingular_jacobian_of_height D L
-  h_torsor_jacobian := L.h_torsor_jacobian
+  h_torsor_jacobian := fun _ _ h => h
   h_kummer := L.h_kummer
   h_artin_construct := O.h_artin_construct
   h_uniform_bound := O.h_uniform_bound

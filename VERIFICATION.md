@@ -55,7 +55,7 @@ lake build FunctionFieldBSD.Lattice
 | `lean/FunctionFieldBSD/Period.lean` | Period `∣` index `∣` multisection degree; `ℓ^ν` grows unboundedly (`n+1 ≤ ℓ^n` for `ℓ ≥ 2`); impossibility of a uniform multisection degree bound when torsors of every order `ℓ^ν` exist. |
 | `lean/FunctionFieldBSD/Weight.lean` | Weight-one Frobenius invariance contradicts triviality over a finite field with `q > 1`; `finrank NS = finrank H² ⇒ NS = H²` (Tate conclusion from `ρ = b₂`). |
 | `lean/FunctionFieldBSD/PaperStatements.lean` | Paper-level named assemblies of the above lemmas, including the basis-form statement of unimodularity of `Λ^⊥` (Paper 2/3 `lem:unimodular`). |
-| `lean/FunctionFieldBSD/Cohomology.lean` | Linear-algebra cores of cohomological steps: `kummer_nonzero_image` (kernel/image exactness) and `finrank_eq_of_equiv_prod_subsingleton` (Leray decomposition with vanishing summand). |
+| `lean/FunctionFieldBSD/Cohomology.lean` | Linear-algebra cores of cohomological steps: `kummer_nonzero_image`, `exists_not_mem_of_finrank_lt`, `kummer_linear_core` (kernel/image exactness plus a strictly smaller Picard dimension), and `finrank_eq_of_equiv_prod_subsingleton` (Leray decomposition with vanishing summand). |
 | `lean/FunctionFieldBSD/ConditionalOnOutside.lean` | Splits the Paper 1/2 hypotheses into `Outside` structures (standard/cited outside-paper inputs) and `Local` structures (remaining paper-local geometric inputs). Paper 1 supersingularity invariance is derived from formal-Brauer-height equality (`paper1_supersingular_jacobian_of_height`); Paper 2 codimension transfer is derived from fibre-dimension data (`paper2_codim_transfer_of_fiber`). Proves `Outside + Local ⇒ conclusions`. |
 | `lean/FunctionFieldBSD/ConditionalSkeleton.lean` | Conditional proof skeletons for Papers 1–3: every external input is an explicit field of a `Setup` structure (no axioms), and the internal deductions to the main conclusions and BSD corollaries are proved. Paper 1 separates the Kummer step (`h_kummer` with `BrauerTorsion`) from Artin’s construction (`h_artin_construct`), includes the Jacobian-model/torsor supersingularity step (`paper1_torsor_supersingular`), and applies the uniform bound on the supersingular subfamily. Paper 2 derives `codim_M S^ss ≤ 6` via `paper2_codim_M` from the basic-locus dimension arithmetic and makes equidimensionality/purity an explicit hypothesis (`IsComponent`, `h_purity`, `h_through`). |
 | `lean/Audit.lean` | `#print axioms` audit of the headline declarations. |
@@ -121,7 +121,7 @@ following separates external inputs from paper-local geometric inputs.
 | `h_kummer` | **paper-local** `lem:kummer` (uses standard Leray, weight purity, Tsen, `Br(C)=0`) |
 | `h_artin_construct` | outside input: Artin Thm. 1.7 / ASD §5, plus supersingularity of torsors |
 | `h_jacobian_height` + `h_supersingular_iff` | **paper-local** `lem:jacobian` reduced to equality of formal Brauer heights; `h_supersingular_jacobian` is derived in Lean |
-| `h_torsor_jacobian` | **paper-local** torsor/Jacobian geometry |
+| — | `TorsorInFamily` is now defined as equality of Jacobian models, so `h_torsor_jacobian` is no longer an independent local hypothesis |
 | `h_uniform_bound` | outside input: ASD Lemma 5.18 + Borel §5(b) + Artin Lemma 1.6; paper-local uniform finite-family step |
 | `h_period_dvd_index` | standard torsor period–index divisibility |
 | `h_index_dvd_degree` | elementary geometry of a multisection as a zero-cycle |
