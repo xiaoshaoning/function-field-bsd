@@ -15,7 +15,7 @@ after paper 1 is public.
 
 ## 1. Supersingular case
 
-Upload: `arxiv/supersingular.zip` (6 pages)
+Upload: `arxiv/supersingular.zip` (7 pages)
 
 **Title**
 
@@ -33,8 +33,8 @@ Xiao, Shaoning
 
 ```
 Let k be a finite field of characteristic p, let C/k be a smooth projective genus-one curve,
-and let X -> C be a minimal smooth projective elliptic surface with a section and deg(R^1 pi_*
-O_X)=1. We show that if the formal Brauer group of X has infinite height, then the geometric
+and let X -> C be a minimal smooth projective elliptic surface with a section and deg((R^1 pi_*
+O_X)^vee)=1. We show that if the formal Brauer group of X has infinite height, then the geometric
 Picard number of X is maximal, rho(X)=b_2=14; consequently X satisfies the Tate conjecture for
 divisors over k. The argument is Artin's proof for elliptic supersingular K3 surfaces,
 transported to the case p_g=q=1. The transport needs four checks -- the Kummer step, the
@@ -49,7 +49,7 @@ over function fields.
 **Comments**
 
 ```
-6 pages. Companion to the finite-height note; together they cover all heights at p=2,3.
+7 pages. Companion to the finite-height note; together they cover all heights at p=2,3.
 ```
 
 **Primary category / cross-list**
@@ -143,7 +143,7 @@ Xiao, Shaoning
 ```
 Let k be a finite field of characteristic p in {2,3}, let C/k be a smooth projective genus-one
 curve, and let X -> C be a minimal smooth projective elliptic surface with a section and
-deg(R^1 pi_* O_X)=1, of finite formal Brauer height. We assemble the CM-lifting method of Ito-
+deg((R^1 pi_* O_X)^vee)=1, of finite formal Brauer height. We assemble the CM-lifting method of Ito-
 Ito-Koshikawa with the classical Lefschetz (1,1) theorem to prove that X satisfies the Tate
 conjecture for divisors over k. The only external input is a port of the IIK lifting theorem
 from K3 surfaces to the case p_g=q=1, whose K3-specific ingredients we isolate and show to be

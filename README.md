@@ -37,7 +37,7 @@ bundle: `arxiv/finite_height.zip`.
 | Paper | Status | External input |
 |---|---|---|
 | 1. Supersingular | Unconditional | None. |
-| 2. Exceptional cases | Conditional | The published NVW purity and basic-locus dimension inputs stated in the paper. The BSD corollary also uses Guo–Yang for `p ≥ 11`. |
+| 2. Exceptional cases | Conditional | The published NVW purity and basic-locus dimension inputs stated in the paper, together with the explicit equidimensionality assumption for the pullback \(S^{ss}\subset M\). The BSD corollary also uses Guo–Yang for `p ≥ 11`. |
 | 3. Finite height at `p = 2, 3` | Conditional | A port of the Ito–Ito–Koshikawa (IIK) lifting theorem from K3 surfaces to the case `p_g = q = 1`. |
 
 Only paper 1 is unconditional. Papers 2 and 3 state their inputs explicitly in
@@ -49,7 +49,7 @@ their abstracts and input tables.
 
 > Let k be a finite field of characteristic p, let C/k be a smooth projective
 > genus-one curve, and let π: X → C be a minimal smooth projective elliptic
-> surface with a section and deg(R¹π_*O_X) = 1. We show that if the formal
+> surface with a section and deg((R¹π_*O_X)^∨) = 1. We show that if the formal
 > Brauer group of X has infinite height, then the geometric Picard number of X
 > is maximal, ρ(X) = b₂ = 14; consequently X satisfies the Tate conjecture for
 > divisors over k. The argument is Artin's proof for elliptic supersingular K3
@@ -79,7 +79,7 @@ their abstracts and input tables.
 
 > Let k be a finite field of characteristic p ∈ {2, 3}, let C/k be a smooth
 > projective genus-one curve, and let π: X → C be a minimal smooth projective
-> elliptic surface with a section and deg(R¹π_*O_X) = 1, of *finite* formal
+> elliptic surface with a section and deg((R¹π_*O_X)^∨) = 1, of *finite* formal
 > Brauer height. We assemble the CM-lifting method of Ito–Ito–Koshikawa with
 > the classical Lefschetz (1, 1) theorem to prove that X satisfies the Tate
 > conjecture for divisors over k. The only external input is a port of the IIK
@@ -87,6 +87,26 @@ their abstracts and input tables.
 > ingredients we isolate and show to be replaceable. Together with the
 > supersingular companion note, this covers all heights at p = 2, 3
 > (conditionally on the port).
+
+
+## Lean 4 verification
+
+A Lean 4 project lives under `lean/` and checks the elementary,
+arithmetic, lattice-theoretic, dimension-theoretic, period-index, and
+weight-theoretic parts of all three papers. Build and audit with:
+
+```bash
+cd lean
+./verify.sh
+```
+
+Current scope: no `sorry` and no custom axioms in the checked fragment;
+every audited theorem depends only on Lean's standard axioms. The deep
+geometric inputs (Artin, Artin--Swinnerton-Dyer, Borel, Guo--Yang,
+purity/NVW, basic-locus dimension, IIK, Mazur--Ogus, Lefschetz (1,1),
+Kato--Trihan, etc.) are not in Mathlib and are recorded as external in
+`VERIFICATION.md`, which contains the complete paper-by-paper coverage
+ledger.
 
 ## Files
 
@@ -100,7 +120,7 @@ their abstracts and input tables.
 ## Status
 
 The three arXiv bundles are submission-ready. `python arxiv/check_submission.py`
-prints `PASS` for all three papers and `submission-ready` (verified 2026-12-13).
+prints `PASS` for all three papers and `submission-ready` (verified 2026-12-18).
 
 They have **not** been uploaded. Submission requires the author's arXiv account,
 acceptance of arXiv's irrevocable license, and — for a first `math.AG`

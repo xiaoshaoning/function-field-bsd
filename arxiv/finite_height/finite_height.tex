@@ -31,7 +31,7 @@
 \begin{abstract}
 Let $k$ be a finite field of characteristic $p\in\{2,3\}$, let $C/k$ be a smooth projective
 genus-one curve, and let $\pi:X\to C$ be a minimal smooth projective elliptic surface with a
-section and $\deg(R^1\pi_*\OO_X)=1$, of \emph{finite} formal Brauer height. We assemble the
+section and $\deg((R^1\pi_*\OO_X)^\vee)=1$, of \emph{finite} formal Brauer height. We assemble the
 CM-lifting method of Ito--Ito--Koshikawa with the classical Lefschetz $(1,1)$ theorem to prove
 that $X$ satisfies the Tate conjecture for divisors over $k$. The only external input is a port of
 the IIK lifting theorem from $K3$ surfaces to the case $p_g=q=1$, whose K3-specific ingredients we
@@ -49,7 +49,7 @@ function field.
 
 Let $k=\mathbb F_q$ be a finite field of characteristic $p\in\{2,3\}$, let $C/k$ be a smooth
 projective genus-one curve, and let $\pi:X\to C$ be a minimal smooth projective elliptic surface
-with a section and $\deg(R^1\pi_*\OO_X)=1$. Then $p_g=1$, $q=1$, $b_2=14$, and the primitive
+with a section and $\deg((R^1\pi_*\OO_X)^\vee)=1$. Then $p_g=1$, $q=1$, $b_2=14$, and the primitive
 cohomology $P^2=H^2/\langle e,f\rangle$ is a unimodular lattice of signature $(2,10)$.
 
 \begin{theorem}\label{thm:main}
@@ -130,10 +130,17 @@ Hodge-type Shimura varieties; Kisin's group $I$; the Bhatt--Morrow--Scholze comp
 \emph{adaptedness} of the lifted $p$-divisible group; and the rank equality below. These are
 stated for general Hodge-type data.
 
-\paragraph{IIK's own generality.} From \cite[\S2]{IIK} on, IIK fix a general quadratic lattice
-$L$ and work with the general spin group $\mathrm{GSpin}(L)$; \cite[\S7.3]{IIK} is titled
-``$p$-divisible groups adapted to general spin groups''. The $K3$ surface enters only through the
-lattice $L$ and its polarization, which are the three entries recorded below.
+\paragraph{IIK's lattice data.} IIK do not work with an arbitrary quadratic lattice. In
+\cite[\S2]{IIK} they fix the $K3$ lattice $\Lambda_{K3}=E_8^{\oplus2}\oplus U^{\oplus3}$ of rank
+$22$ and signature $(19,3)$, its orthogonal complement $L=E_8^{\oplus2}\oplus U^{\oplus2}\oplus
+\langle x+dy\rangle$ of rank $21$ and signature $(19,2)$, and an auxiliary rank-$22$ lattice
+$\widetilde L$ of signature $(20,2)$, self-dual at $p$, containing $L$ as a direct summand
+\cite[Lemma~2.1]{IIK}. The group $\mathrm{GSpin}(L)$ is general in $L$ and \cite[\S7.3]{IIK} is
+titled ``$p$-divisible groups adapted to general spin groups'', but the lattice embedding and
+the rank-specific Clifford algebra calculations are part of IIK's input. For the $p_g=q=1$ port
+one must carry out the analogous lattice construction for $\Lambda^\perp$ of rank $12$ and
+signature $(2,10)$ (including the parity/evenness check and self-duality at $p$); we return to
+this below.
 
 \paragraph{The lift.} The construction of \cite[\S7.1]{IIK} starts from the chain
 \[
@@ -148,7 +155,7 @@ on $L_{\crys}\otimes E$ and on $H^1_{\crys}(A)\otimes E$. Then \cite[Thm.~7.1]{I
 $\OO_K$-point $\mathfrak s$ lifting $s$ whose Hodge filtration matches the one defined by $G$. Its
 proof (\cite[\S7.4]{IIK}) uses \cite[Cor.~7.8]{IIK} (a lift with prescribed $p$-divisible group),
 \cite[Prop.~7.7(4)]{IIK} (the filtration), and Serre--Tate (the $\varphi$-structure lifts). Each
-step uses only $p_g=1$ and the Kuga--Satake correspondence, never the $K3$ lattice.
+step uses only $p_g=1$ and the Kuga--Satake correspondence, apart from the rank-specific lattice inputs identified below.
 
 \paragraph{The torus.} The proof of \cite[Thm.~9.7]{IIK} adds the action of a maximal torus
 $T\subset I$: \cite[Lem.~8.3]{IIK} gives $T_{\mathbb Q_p}\to\operatorname{Aut}(\Br)$ (general for
@@ -156,16 +163,18 @@ $p_g=1$); \cite[Lem.~9.6]{IIK} lifts it to $G$; \cite[Thm.~7.1]{IIK} supplies th
 $i_{\crys}$ is $I_{\mathbb Q_p}$-equivariant and $T$ preserves $\mathrm{Fil}_1(G)$, so $T$
 preserves the Hodge filtration; and the Kuga--Satake morphism is \'etale
 (\cite[Prop.~5.2]{IIK}), so $\mathfrak s$ lifts to the moduli space. Finally
-\cite[Props.~9.1--9.3]{IIK} identify $\mathrm{CM}$ with the condition that the Kuga--Satake
+\cite[Props.~9.1 and 9.3]{IIK} identify $\mathrm{CM}$ with the condition that the Kuga--Satake
 abelian variety have CM, a statement about Hodge structures of $K3$ type ($h^{2,0}=1$), which is
 what $\Lambda^\perp$ carries.
 
-\paragraph{Where the $K3$ lattice enters.} Three places, none essential:
+\paragraph{Where the $K3$ lattice enters.} Three places, with the rank-12 lattice replacement noted above:
 \begin{enumerate}
-\item \emph{The lattice.} For a $K3$ the primitive lattice is $\mathrm{SO}(2,19)$; here it is
-  $\mathrm{SO}(\Lambda^\perp)=\mathrm{SO}(2,10)$. The period morphism for this group is
-  \cite[Constr.~3.3, Thm.~3.4]{GY}; the same theorem replaces IIK's K3-specific
-  $F$-crystal comparison \cite[Prop.~6.4]{IIK}.
+\item \emph{The lattice.} For a $K3$ the primitive lattice is $\mathrm{SO}(2,19)$ (coming from
+  $L$ of rank $21$); here it is $\mathrm{SO}(\Lambda^\perp)=\mathrm{SO}(2,10)$ of rank $12$.
+  The period morphism for this group is \cite[Constr.~3.3, Thm.~3.4]{GY}, and the matching of
+  $F$-crystals is \cite[Prop.~3.11]{GY}; this replaces IIK's K3-specific $F$-crystal comparison
+  \cite[Prop.~6.4]{IIK}. The rank-$12$ analogue of the auxiliary lattice $\widetilde L$ requires
+  a separate parity/self-duality check.
 \item \emph{The polarization.} A $K3$ polarization has rank $1$; here $\Lambda=\langle e,f\rangle$
   has rank $2$. But $\operatorname{disc}(\Lambda^\perp)=-1$: $H^2(X,\mathbb Z)$ is unimodular by
   Poincar\'e duality and torsion-freeness, and $\Lambda$ is primitive of determinant $-1$. So
@@ -194,8 +203,9 @@ We follow \cite[\S7,\S9]{IIK} and record, at each step, the cited input and why 
 \item \emph{The Kuga--Satake $F$-crystal.} The primitive Hodge structure on $\Lambda^\perp$ is
   of $K3$ type with $\operatorname{sig}(\Lambda^\perp)=(2,10)$; hence the Kuga--Satake abelian
   variety $A$ and its $F$-crystal $L_{\crys}\subset\operatorname{End}(H^1_{\crys}(A))$ exist
-  (Madapusi Pera; \cite[\S5]{IIK}), and $D(\Br)\subset L_{\crys}$ by \cite[Thm.~3.4]{GY},
-  the rank-twelve analogue of \cite[Prop.~6.4]{IIK}.
+  (Madapusi Pera; \cite[\S5]{IIK}), and $D(\Br)\subset L_{\crys}$ by \cite[Prop.~3.11]{GY}
+  together with the K3-specific decomposition of \cite[Prop.~6.6]{IIK}; this is the rank-twelve
+  analogue of \cite[Prop.~6.4]{IIK}.
 \item \emph{The lift of the Brauer group.} Lift $\Br$ to a one-dimensional smooth formal group
   $G$ over $\OO_E$ (\cite[Lem.~9.6]{IIK}); its Hodge filtration gives
   $\mathrm{Fil}(G)\subset D(\Br)\otimes E$, and $i(e)$ defines the filtrations of
@@ -203,14 +213,15 @@ We follow \cite[\S7,\S9]{IIK} and record, at each step, the cited input and why 
 \item \emph{The lift of the point.} By \cite[Thm.~7.1]{IIK}, whose proof uses only
   \cite[Cor.~7.8]{IIK}, \cite[Prop.~7.7(4)]{IIK} and Serre--Tate, there is an $\OO_K$-point
   lifting $s$ whose Hodge filtration is the one cut out by $G$.  The proof also uses
-  Lemma~7.4 of \cite{IIK}; for rank 12 its trace is
-  \(t_H=t_N=-2^5\) by additivity, since \(B^n\cong H^1(A)^\vee\).
+  Lemma~7.4 of \cite{IIK}, which computes \(t_H=t_N=-2^{10}\) for the $K3$ case ($n=2^{11}$);
+  for rank $12$ one has $n=2^6$ and its trace is \(t_H=t_N=-2^5\) by additivity, since
+  \(B^n\cong H^1(A)^\vee\).
 \item \emph{The torus.} For a maximal torus $T\subset I$, \cite[Lem.~8.3]{IIK} and the
   equivariance of $i_{\crys}$ show that $T$ preserves the filtration, so $T$ acts on
   $\operatorname{End}_{\OO_K}(A)$; since the Kuga--Satake morphism is \'etale
   (\cite[Prop.~5.2]{IIK}; Madapusi Pera--Kisin, with the $p=2,3$ care of \cite[Rem.~1.11]{IIK}),
   $\mathfrak s$ lifts to the moduli space.
-\item \emph{Complex multiplication.} By \cite[Props.~9.1--9.3]{IIK} the lifted surface has CM;
+\item \emph{Complex multiplication.} By \cite[Props.~9.1 and 9.3]{IIK} the lifted surface has CM;
   the torus-preserving property is the second assertion of Proposition~\ref{prop:port}.
 \end{enumerate}
 
@@ -218,8 +229,7 @@ Every step uses $p_g=1$, the Kuga--Satake correspondence, and the cited general 
 Apart from the $F$-crystal comparison, none uses the $K3$ lattice or a rank-one polarization.
 The three lattice data enter as $\mathrm{SO}(2,10)$,
 $\operatorname{disc}(\Lambda^\perp)=-1$ and $\dim A=2^{11}$; the rank-12 Lemma~7.4
-trace is \(t_H=t_N=-2^5\) by additivity. The remaining check is the general-spin
-reading of IIK \S7 and \S9.
+trace is \(t_H=t_N=-2^5\) by additivity. The remaining checks are the general-spin reading of IIK \S7 and \S9 together with the rank-12 lattice embedding and parity/self-duality verification.
 \end{proof}
 
 \begin{samepage}
@@ -231,7 +241,7 @@ reading of IIK \S7 and \S9.
 Input & Statement & Used in \\
 \hline
 IIK characteristic-$0$ lifting & \cite[Thm.~1.1, Thm.~1.7]{IIK} & \S\ref{sec:audit} \\
-$F$-crystal comparison & \cite[Thm.~3.4]{GY} & \S\ref{sec:audit} \\
+$F$-crystal comparison & \cite[Prop.~3.11]{GY} & \S\ref{sec:audit} \\
 Rank-12 Clifford/trace & \cite[Lem.~7.4]{IIK}; \(t_H=t_N=-2^5\) & \S\ref{sec:audit} \\
 Mazur--Ogus (CM case) & \cite{Ogu73}; Lemma~\ref{lem:unit} & \S\ref{sec:proof} \\
 Lefschetz $(1,1)$ & classical & \S\ref{sec:proof} \\

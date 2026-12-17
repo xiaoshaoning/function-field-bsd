@@ -1,0 +1,130 @@
+# Lean 4 verification ledger
+
+This repository contains a Lean 4 project under `lean/` that machine-checks
+the elementary, arithmetic, lattice-theoretic, dimension-theoretic,
+period-index, and weight-theoretic parts of the three papers.
+
+## Toolchain
+
+- Lean `v4.36.0` (via elan)
+- Mathlib `v4.36.0` at `D:\Lean\mathlib4` (local path requirement in
+  `lean/lakefile.lean`, so no network access is needed to build)
+- Module system: every Lean source starts with `module`
+
+## How to verify
+
+```bash
+cd lean
+./verify.sh
+```
+
+`verify.sh`:
+
+1. runs `lake build` for the `FunctionFieldBSD` library;
+2. fails if the build reports any `sorry` declaration;
+3. fails if any `axiom`/`constant` is declared in the project;
+4. runs `lake env lean Audit.lean`, which prints the axioms used by every
+   headline theorem.
+
+Last verified run: `LEAN VERIFICATION PASSED`. Every audited theorem depends
+only on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`);
+there is no `sorryAx` and no project-specific axiom.
+
+See `AUDIT.md` for the citation and internal-deduction audit of the three
+papers against the arXiv source of Guo–Yang v2 and Ito–Ito–Koshikawa v2,
+including the gaps found (Paper 1 supersingularity/moduli issue, Paper 2
+purity/equidimensionality step, Paper 3 IIK port / lattice generality and
+GY citation corrections).
+
+Individual builds also work:
+
+```bash
+cd lean
+lake build FunctionFieldBSD
+lake build FunctionFieldBSD.Lattice
+```
+
+## What is machine-checked
+
+| File | Contents |
+|---|---|
+| `lean/FunctionFieldBSD/Arithmetic.lean` | `b₂ = 1+1+12 = 14`, `rank Λ^⊥ = 14-2 = 12`, `dim M = 2+4+6 = 12`, `codim E ≥ 12-4 = 8`, signature arithmetic `(2p_g+1,h^{1,1}-1)=(3,11)`, `(3,11)-(1,1)=(2,10)`, basic-locus dimension arithmetic `b=10=2·5` and codimension `5` or `6`, `6<8`, K3 calibration `19=2·10-1 ⇒ 9`, discriminant congruences mod 2 and mod 3, `disc Λ = -1` and no prime divides `±1`, Kuga–Satake dimensions `2^11`, `2^21`, and trace `-2^5 = -32`. |
+| `lean/FunctionFieldBSD/Lattice.lean` | Gram matrix `[[-1,1],[1,0]]` of `Λ = <e,f>`, its determinant `-1`, its explicit inverse `[[0,1],[1,1]]`, diagonalisation `Q(x) = -x₀²+2x₀x₁ ≡ -u²+v²`, signature `(1,1)` of `Λ`; additivity of signatures under orthogonal direct sums; the signature-complement formula `(3,11)-(1,1)=(2,10)`; integer Schur complement `C - Bᵀ A⁻¹ B` and proof that the orthogonal complement of a unimodular block in a unimodular integer Gram matrix is unimodular; corollary for `Λ^⊥`. |
+| `lean/FunctionFieldBSD/OrthogonalComplement.lean` | Explicit description of the orthogonal complement in coordinates: vectors orthogonal to the first block are exactly `orthEmbed Ainv B c = (-A⁻¹ B c, c)`, and their Gram matrix is exactly the Schur complement. This justifies identifying `schur` with the Gram matrix of `Λ^⊥`. |
+| `lean/FunctionFieldBSD/Dimension.lean` | Upper semicontinuity ⇒ closedness of the maximal (supersingular) stratum; dimension-monotonicity contradiction `dim S ≥ 6 > 4 ≥ dim E ⇒ S ⊄ E`; codimension-bound version used for Paper 2; existence of a uniform bound over a finite family. |
+| `lean/FunctionFieldBSD/Period.lean` | Period `∣` index `∣` multisection degree; `ℓ^ν` grows unboundedly (`n+1 ≤ ℓ^n` for `ℓ ≥ 2`); impossibility of a uniform multisection degree bound when torsors of every order `ℓ^ν` exist. |
+| `lean/FunctionFieldBSD/Weight.lean` | Weight-one Frobenius invariance contradicts triviality over a finite field with `q > 1`; `finrank NS = finrank H² ⇒ NS = H²` (Tate conclusion from `ρ = b₂`). |
+| `lean/FunctionFieldBSD/PaperStatements.lean` | Paper-level named assemblies of the above lemmas, including the basis-form statement of unimodularity of `Λ^⊥` (Paper 2/3 `lem:unimodular`). |
+| `lean/FunctionFieldBSD/ConditionalSkeleton.lean` | Conditional proof skeletons for Papers 1–3: every external input is an explicit field of a `Setup` structure (no axioms), and the internal deductions to the main conclusions and BSD corollaries are proved. Exposes the Paper 1 unused-supersingularity gap and the Paper 2 component/equidimensionality hypothesis. |
+| `lean/Audit.lean` | `#print axioms` audit of the headline declarations. |
+
+## Paper-by-paper coverage
+
+### Paper 1 — `supersingular.tex`
+
+| Paper item | Status in Lean |
+|---|---|
+| Theorem `thm:main` (`h=∞ ⇒ ρ=14 ⇒ Tate`) | **Not fully formalised** (requires Artin's argument, K3/elliptic surface geometry, Shafarevich–Tate, Borel finiteness). The period-index/uniform-bound contradiction is checked in `no_uniform_multisection_bound`; the Tate-from-`ρ=b₂` linear algebra is checked in `eq_top_of_finrank_eq_of_submodule`. |
+| Corollary `cor:bsd` | **Not formalised** (Kato–Trihan is not in Mathlib). |
+| Lemma `lem:kummer` (`H³ ≅ H¹(C)(-1)`, `Br(C)=0`) | **Partially formalised**: the purity/weight contradiction is `weight_one_cannot_be_trivial`; the ℓ-adic cohomology and Brauer group statements are not in Mathlib. |
+| Lemma `lem:torsor` (homogeneous spaces stay in the moduli, `b₂=14`) | **Partially formalised**: Hodge/Betti arithmetic `b2_eq_fourteen`, `rank_primitive_lattice`; the geometric torsor statement is not formalised. |
+| Lemma `lem:multi` (bounded multisections) | **Partially formalised**: uniform bound over a finite family (`exists_uniform_bound`) and the period-index divisibility contradiction; Borel finiteness and ASD's geometric lemma are external. |
+| Lemma `lem:closed` | **Formalised abstractly**: `isClosed_eq_top_of_upperSemicont`. Upper semicontinuity of `Φ` is an external geometric input. |
+| Proposition `prop:construct` (Artin/ASD construction of homogeneous spaces) | **Not formalised** (external geometric input). |
+| `b₂=14`, `dim M=12`, codim arithmetic, signature counts | **Formalised** in `Arithmetic.lean` and `Lattice.lean`. |
+
+### Paper 2 — `tate_genus_one_exceptional_cases.tex`
+
+| Paper item | Status in Lean |
+|---|---|
+| Theorem `thm:main` / Theorem `thm:main2` | **Not fully formalised** (depends on the external geometric theorems below). The decisive dimension/codimension step is formalised conditionally in `exists_point_of_codim_bounds` / `paper2_exceptional_locus_avoided`. |
+| Theorem `thm:purity` (NVW/Vasiu/Viehmann purity) | **External input**, not formalised. |
+| Theorem `thm:crys` (Guo–Yang period morphism and `F`-crystal comparison) | **External input**, not formalised. |
+| Theorem `thm:dim` (basic-locus dimension formula) | **Arithmetic consequences formalised**: `basic_locus_codim`, `basic_locus_codim_le_six`, K3 calibration `k3_supersingular_dimension`. The general Shimura-variety theorem is external. |
+| Remark `rmk:cal` | **Formalised**: `k3_supersingular_dimension`. |
+| Lemma `lem:sig` (signature `(3,11)`, `sig(Λ^⊥)=(2,10)`) | **Formalised**: signature arithmetic, diagonalisation of `Λ`, additivity `sigPos_prod`, and `signature_complement`. |
+| Lemma `lem:unimodular` (`Λ^⊥` unimodular, `disc` prime to `p`) | **Formalised**: `paper23_lambda_perp_unimodular` (coordinate description of `Λ^⊥` + Schur complement determinant), plus `no_prime_dvd_unit`. |
+| Proposition `prop:codim` (`codim S^{ss} ≤ 6`) | **Arithmetic core formalised**: both dimension cases give codimension `≤6`, and `6<8`. The period-morphism fiber dimension argument is not formalised. |
+| Corollary `cor:bsd` | **Not formalised** (depends on Guo–Yang and Kato–Trihan). |
+| Scope remark: discriminant congruences at `p=2,3` | **Formalised**: `discr_mod_two`, `discr_mod_three`. |
+| `dim M=12`, `dim E≤4`, `codim E≥8` arithmetic | **Formalised**. |
+
+### Paper 3 — `finite_height.tex`
+
+| Paper item | Status in Lean |
+|---|---|
+| Theorem `thm:main` (finite height at `p=2,3` ⇒ Tate) | **Not fully formalised** (depends on the IIK port, Mazur–Ogus, Lefschetz (1,1), and Kato–Trihan). The logical assembly "unit-root classes of type (1,1) + Lefschetz ⇒ algebraic" is checked in `paper3_unit_root_algebraic`. |
+| Proposition `prop:port` (port of IIK) | **External input**, not formalised. |
+| Lemma `lem:unit` (Mazur–Ogus, CM case) | **External input**, not formalised. |
+| Lefschetz `(1,1)` | **External input**, not formalised. |
+| Rank-12 trace `t_H = t_N = -2^5` | **Arithmetic value formalised** (`trace_rank_twelve`); the trace-additivity/Clifford argument is not formalised. |
+| Three K3-data replacements (rank `12`, `disc Λ=-1`, Kuga–Satake dim `2^11`) | **Formalised**: `paper3_k3_data_replacements`, `paper23_lambda_perp_unimodular`. |
+| Signature `(1,1)` of `Λ`, `(3,11)` of `H²`, `(2,10)` of `Λ^⊥` | **Formalised** in `Lattice.lean` / `Arithmetic.lean`. |
+| Corollary (BSD at `p=2,3`) | **Not formalised** (Kato–Trihan). |
+
+## External mathematical inputs not in Mathlib
+
+The following published results are used by the papers and are **not**
+formalised in this Lean project; no Lean axiom is introduced for them, so they
+are simply outside the verified fragment:
+
+- Artin's supersingular K3 argument and Artin–Swinnerton-Dyer's construction
+  and bounded-multisection lemma;
+- Borel finiteness of cusps;
+- upper semicontinuity of the Newton polygon (Guo–Yang Prop. 2.8);
+- Guo–Yang period morphism, `F`-crystal comparison, deformation of line
+  bundles, and the reduction of the three exceptional cases;
+- purity of Newton strata (Vasiu, Nicole–Vasiu–Wedhorn, Viehmann);
+- the dimension formula for the basic locus of orthogonal Shimura varieties
+  (Ogus, Urbanik–Yang, Jiang–Shankar–Yang);
+- the IIK CM-lifting theorem and its port to `p_g=q=1`, Kisin's group,
+  Kuga–Satake theory;
+- Mazur–Ogus (CM case) and the Lefschetz `(1,1)` theorem;
+- Kato–Trihan's equivalence of the Tate conjecture and BSD over function
+  fields;
+- all étale/crystalline cohomology, formal Brauer groups, and moduli-space
+  geometry.
+
+Accordingly, the Lean project **verifies** the elementary proofs and the
+logical/arithmetic skeleton listed above, but it does **not** claim a
+complete formalisation of the three research papers.

@@ -12,7 +12,7 @@ MSC: 14J27, 14G17, 14J28, 11G40
 Abstract (plain text for the arXiv form):
 Let k be a finite field of characteristic p in {2,3}, let C/k be a smooth projective genus-one
 curve, and let X -> C be a minimal smooth projective elliptic surface with a section and
-deg(R^1 pi_* O_X)=1, of finite formal Brauer height. We assemble the CM-lifting method of Ito-
+deg((R^1 pi_* O_X)^vee)=1, of finite formal Brauer height. We assemble the CM-lifting method of Ito-
 Ito-Koshikawa with the classical Lefschetz (1,1) theorem to prove that X satisfies the Tate
 conjecture for divisors over k. The only external input is a port of the IIK lifting theorem
 from K3 surfaces to the case p_g=q=1, whose K3-specific ingredients we isolate and show to be

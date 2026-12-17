@@ -31,7 +31,7 @@
 \begin{abstract}
 Let $k$ be a finite field of characteristic $p$, let $C/k$ be a smooth projective genus-one curve,
 and let $\pi:X\to C$ be a minimal smooth projective elliptic surface with a section and
-$\deg(R^1\pi_*\OO_X)=1$. We show that if the formal Brauer group of $X$ has infinite height, then
+$\deg((R^1\pi_*\OO_X)^\vee)=1$. We show that if the formal Brauer group of $X$ has infinite height, then
 the geometric Picard number of $X$ is maximal, $\rho(X)=b_2=14$; consequently $X$ satisfies the
 Tate conjecture for divisors over $k$. The argument is Artin's proof for elliptic supersingular
 $K3$ surfaces, transported to the case $p_g=q=1$. The transport needs four checks — the Kummer
@@ -69,7 +69,7 @@ supersingular $K3$ surfaces \cite[Thm.~1.7]{Ar74}.
 
 Let $k$ be a finite field of characteristic $p$, $C/k$ a smooth projective genus-one curve, and
 $\pi:X\to C$ a minimal smooth projective elliptic surface with a section and
-$\deg(R^1\pi_*\OO_X)=1$. Then $p_g=1$, $q=1$, and
+$\deg((R^1\pi_*\OO_X)^\vee)=1$. Then $p_g=1$, $q=1$, and
 \[
 b_2=h^{2,0}+h^{1,1}+h^{0,2}=1+12+1=14 .
 \]
@@ -147,7 +147,7 @@ $L=\OO_C(e)$, $\deg L=1$. A Weierstrass model is
 y^2z=x^3+a_4xz^2+a_6z^3,\qquad a_4\in H^0(C,L^4),\ a_6\in H^0(C,L^6),
 \]
 with discriminant $\Delta=4a_4^3-27a_6^2\not\equiv0$. The associated minimal elliptic surface
-$\pi:X\to C$ has a section, $\deg(R^1\pi_*\OO_X)=1$, and $p_g=h^0(L)=1$, $q=h^1(\OO_C)=1$. In
+$\pi:X\to C$ has a section, $\deg((R^1\pi_*\OO_X)^\vee)=1$, and $p_g=h^0(L)=1$, $q=h^1(\OO_C)=1$. In
 particular $b_1=2$, $c_2=12$, and $b_2=14$. The relevant lattice is
 $\Lambda=\langle e,f\rangle\subseteq H^2$, of signature $(1,1)$; its orthogonal complement
 $\Lambda^\perp$ has signature $(2,10)$.
@@ -180,8 +180,28 @@ For an elliptic surface with a section and fibre components $C_v$ over a point $
 \rho(X)=2+\sum_v(m_v-1)+r,
 \]
 where $m_v$ is the number of components of the fibre and $r$ is the Mordell--Weil rank
-\cite[Thm.~1.7]{Ar74}, \cite{Shi72}. This is used only to identify the lattice-theoretic content
+\cite[Lemma~1.8]{Ar74}, \cite{Shi72}. This is used only to identify the lattice-theoretic content
 of $\rho=b_2$.
+
+\subsection{Jacobian fibrations}
+
+\begin{lemma}\label{lem:jacobian}
+Let $X'\to C$ be a genus-one fibration over a smooth projective curve $C$ over $k$, and let
+$A^*\to C$ be the minimal model of its Jacobian fibration. Then
+\[
+\rho(X')=\rho(A^*),\qquad \Phi^2_{X'}\cong\Phi^2_{A^*}.
+\]
+\end{lemma}
+
+\begin{proof}
+The rank equality is the Shioda--Tate formula: both fibrations have the same Mordell--Weil rank of
+the generic Jacobian and the same number of fibre components, as in \cite[Lemma~1.8]{Ar74}.
+For the formal Brauer group, use the Leray spectral sequence for $X'\to C\to\operatorname{Spec} k$ as in
+\cite[\S2]{Ar74}: over an algebraic closure of $k$, $R^2g_*\mathbb G_m=0$ and
+$H^1(C,\mathbb G_m)=\mathrm{Pic}(C)$ is discrete, so the formal part of $R^2\pi'_*\mathbb G_m$
+is governed by $R^1g_*\,\mathrm{Pic}_{X'/C}$; the relative Picard group schemes of $X'$ and $A^*$
+differ only by discrete group schemes, hence their formal Brauer groups agree.
+\end{proof}
 
 \section{The Kummer step}\label{sec:kummer}
 
@@ -194,11 +214,12 @@ Brauer class of $X$.
 \begin{proof}
 Let $\ell\neq p$. The Kummer exact sequence on $X_{\bar k}$ gives
 \[
-0\to \mathrm{Pic}(X)/\ell\to H^2(X,\mu_\ell)\to \Br(X)[\ell]\to H^3(X,\mu_\ell),
+0\to \mathrm{Pic}(X)/\ell\to H^2(X,\mu_\ell)\to \Br(X)[\ell]\to H^3(X,\mu_\ell).
 \]
-so a class of order $\ell$ in $\Br(X)$ produces a non-algebraic class in $H^2$ whenever the map
-to $H^3$ does not kill it. For a $K3$ surface $H^3=0$; for us it is not, and the point of this
-section is that the $H^3$ term carries no Brauer information.
+If $c\in H^2(X,\mathbb Q_\ell(1))$ is not algebraic, then for all but finitely many $\ell$ the
+reduction of a suitable integral representative of $c$ is not in $\mathrm{Pic}(X)/\ell$, and the
+exact sequence produces a nonzero element of $\Br(X)[\ell]$. For a $K3$ surface $H^3=0$; for us it
+is not, and the point of this section is that the $H^3$ term carries no Brauer information.
 
 Let $V=R^1\pi_*\mathbb Q_\ell$; this is a rank-two lisse sheaf, pure of weight $1$. By Leray,
 \[
@@ -239,21 +260,23 @@ p_g(X')=h^0(K_C\otimes L')=1,\qquad q(X')=h^1(\OO_C)+h^0(L'^{-1})=1,\qquad b_2(X
 A torsor differs from its Jacobian by translation, so $C'$ and $E$ become isomorphic over $\bar K$
 and the isomorphism is canonical up to a translation, which acts trivially on $H^1$. Hence the
 Galois modules agree, and so do the Hodge filtrations. The Hodge bundle
-$\omega=\pi_*\omega_{X'/C}=F^1H^1_{\mathrm{dR}}$ is therefore the same line bundle, $L'=L$, and
-$\deg L'=1$. Riemann--Roch on the genus-one curve $C$ gives $p_g=h^0(L')=1$; Leray gives
+$\omega=\pi_*\omega_{X'/C}=F^1H^1_{\mathrm{dR}}$ is therefore the same saturated line bundle,
+$L'=L$, inside the relative de Rham cohomology, and $\deg L'=1$. Riemann--Roch on the genus-one curve $C$ gives $p_g=h^0(L')=1$; Leray gives
 $q=h^1(\OO_C)+h^0(L'^{-1})=1+0=1$; and $b_2=2p_g+h^{1,1}=14$.
 \end{proof}
 
-Thus the homogeneous spaces produced by Artin's construction lie in the moduli of $p_g=q=1$
-surfaces, which is of finite type over $k$.
+Thus the homogeneous spaces produced by Artin's construction lie in the finite-type moduli of
+genus-one fibrations of type $(p_g,q)=(1,1)$ (not requiring a section; this is the natural
+parameter space for torsors of elliptic curves), which is of finite type over $k$.
 
 \section{Bounded multisections}\label{sec:multi}
 
-\begin{lemma}[{\cite[Lemma~5.18]{ASD73}}]\label{lem:multi}
+\begin{lemma}[{\cite[Lemma~5.18]{ASD73}; cf.\ \cite[Lemma~1.6]{Ar74}}]\label{lem:multi}
 Let $Y$ be a smooth projective surface over a finite field $k$ whose N\'eron--Severi lattice $V$
 is indefinite. There is an integer $N_Y$ such that every pencil of elliptic curves on $Y$ has a
-multisection of degree $<N_Y$. If $Y$ varies in a family of finite type over $k$, the bound may be
-chosen uniformly.
+multisection of degree $<N_Y$; for a $K3$ surface this is \cite[Lemma~5.18]{ASD73}. If $Y$ varies
+in a family of finite type over $k$, the bound may be chosen uniformly (this is the form used in
+\cite[Lemma~1.6]{Ar74}).
 \end{lemma}
 
 We recall the proof, because its hypothesis is exactly what we need.
@@ -270,8 +293,8 @@ is the required multisection.
 
 The proof uses neither unimodularity nor the $K3$ lattice: only that $V$ is indefinite, which
 holds for our $X$ because $V=\NS(X)$ has signature $(1,\rho-1)$. For the uniform statement: the
-moduli of $p_g=q=1$ surfaces is of finite type over $k$, hence has finitely many $k$-points; so
-the bounds $N_Y$ admit a finite maximum. (This is exactly the step in \cite[Thm.~1.7]{Ar74}:
+moduli of genus-one fibrations of type $(p_g,q)=(1,1)$ is of finite type over $k$, hence has
+finitely many $k$-points; so the bounds $N_Y$ admit a finite maximum. (This is exactly the step in \cite[Thm.~1.7]{Ar74}:
 there are only finitely many surfaces of given degree over the finite field $k$.)
 
 \section{Closedness of the supersingular locus}\label{sec:closed}
@@ -293,17 +316,24 @@ We now assemble Artin's argument \cite[Thm.~1.7]{Ar74}. We need the following co
 is \cite[Thm.~1.7]{Ar74} together with \cite[\S5]{ASD73}.
 
 \begin{proposition}[{\cite[Thm.~1.7]{Ar74}, \cite[\S5]{ASD73}}]\label{prop:construct}
-Suppose $\rho(X)<b_2$, i.e.\ there is a non-algebraic class in $H^2(X_{\bar k},\mathbb Q_\ell(1))$.
-Then the Jacobian fibration of $X$ admits homogeneous spaces $X_\nu$ of arbitrarily high order
-$\ell^\nu$, all lying in a limited family of surfaces.
+Suppose $X$ is supersingular ($h=\infty$) and $\rho(X)<b_2$, i.e.\ there is a non-algebraic
+class in $H^2(X_{\bar k},\mathbb Q_\ell(1))$. Then the Jacobian fibration of $X$ admits
+homogeneous spaces $X_\nu$ of arbitrarily high order $\ell^\nu$, all lying in a limited family
+of surfaces of type $(p_g,q)=(1,1)$.
 \end{proposition}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 Assume $\rho(X)<14$. By \S\ref{sec:kummer} the obstruction is not the base curve, so the
 non-algebraic class is detected in the relative part $H^1(C,V)$; in particular $\Br(X)$ has
-$\ell$-torsion. Proposition~\ref{prop:construct} produces homogeneous spaces $X_\nu$ of
-arbitrarily high order. By Lemma~\ref{lem:torsor} they have $p_g=q=1$ and $b_2=14$, so they lie in
-the finite-type moduli; by \S\ref{sec:closed} the supersingular locus is closed there; and by
+$\ell$-torsion. Since $X$ is supersingular ($h=\infty$), Proposition~\ref{prop:construct} produces
+homogeneous spaces $X_\nu$ of arbitrarily high order, all lying in a limited family $F$ of
+surfaces of type $(1,1)$. Let $A^*$ be the minimal model of the Jacobian fibration of $X$. By
+Lemma~\ref{lem:jacobian}, $\Phi^2_X\cong\Phi^2_{A^*}$, so $A^*$ is supersingular; each $X_\nu$ is
+a torsor under $A^*$, so Lemma~\ref{lem:jacobian} applied to $X_\nu$ gives
+$\Phi^2_{X_\nu}\cong\Phi^2_{A^*}$, and every $X_\nu$ is supersingular. By
+Lemma~\ref{lem:torsor} they have $p_g=q=1$ and $b_2=14$, so they lie in the finite-type moduli of
+genus-one fibrations of type $(1,1)$; by \S\ref{sec:closed} the supersingular locus is closed in
+this family, so the $X_\nu$ lie in a closed supersingular subfamily; and by
 Lemma~\ref{lem:multi} the degree of a multisection of the induced genus-one fibration is bounded
 uniformly in the family. But an $X_\nu$ of order $\ell^\nu$ has period $\ell^\nu$, and for a torsor of an elliptic curve
 the period divides the index (the gcd of the degrees of $0$-cycles); a multisection of degree $d$

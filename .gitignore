@@ -11,3 +11,4 @@ _arxiv_check/
 *.swo
 .DS_Store
 Thumbs.db
+lean/.lake/
