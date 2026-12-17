@@ -102,6 +102,47 @@ lake build FunctionFieldBSD.Lattice
 | Signature `(1,1)` of `Λ`, `(3,11)` of `H²`, `(2,10)` of `Λ^⊥` | **Formalised** in `Lattice.lean` / `Arithmetic.lean`. |
 | Corollary (BSD at `p=2,3`) | **Not formalised** (Kato–Trihan). |
 
+
+## Provenance of conditional-skeleton hypotheses
+
+The current Lean theorems are conditional on the fields of `Paper1Setup` /
+`Paper2Setup`.  Those fields are not all literally “outside papers”; the
+following separates external inputs from paper-local geometric inputs.
+
+### Paper 1 (`Paper1Setup`)
+
+| Field | Source |
+|---|---|
+| `h_rho_le_b2` | standard Hodge-index bound (`ρ ≤ b₂`) |
+| `h_tate_of_max` | standard Galois descent / paper introduction |
+| `h_kato_trihan` | outside paper: Kato–Trihan |
+| `h_kummer` | **paper-local** `lem:kummer` (uses standard Leray, weight purity, Tsen, `Br(C)=0`) |
+| `h_artin_construct` | outside input: Artin Thm. 1.7 / ASD §5, plus supersingularity of torsors |
+| `h_supersingular_jacobian` | **paper-local** `lem:jacobian` (adaptation of Artin 1974 §2) |
+| `h_torsor_jacobian` | **paper-local** torsor/Jacobian geometry |
+| `h_uniform_bound` | outside input: ASD Lemma 5.18 + Borel §5(b) + Artin Lemma 1.6; paper-local uniform finite-family step |
+| `h_period_dvd_index` | standard torsor period–index divisibility |
+| `h_index_dvd_degree` | elementary geometry of a multisection as a zero-cycle |
+
+### Paper 2 (`Paper2Setup`)
+
+| Field | Source |
+|---|---|
+| `h_dim_mono` | standard monotonicity of dimension |
+| `h_s0S`, `h_s0E` | setup of the exceptional case |
+| `dimSh`, `basicDim`, `h_dimSh`, `h_basicDim` | outside input: basic-locus dimension formula (Ogus / Spec / PRJ) |
+| `h_codim_transfer` | **paper-local** `prop:codim` (period-morphism fibre dimension and GY extended period morphisms) |
+| `h_dimE_le` | outside input: GY Cor. 2.24 + dimension arithmetic |
+| `IsComponent`, `h_through` | standard decomposition into irreducible components |
+| `h_purity` | **paper-local / explicit assumption** `assump:equidim` (transfer of NVW purity to `M`) |
+| `h_tate_complement` | outside input: GY Thm. 4.2(iii) + Thm. 2.22 / isotrivial case |
+| `h_deform` | outside input: GY Rmk. 4.35 / Morrow deformation theorem |
+
+Thus Lean currently verifies the implication from **these fields** to the
+Paper 1–2 conclusions, not yet the implication from *only* the cited outside
+papers: the paper-local fields listed in bold still need either formalisation
+or explicit acceptance as hypotheses.
+
 ## External mathematical inputs not in Mathlib
 
 The following published results are used by the papers and are **not**

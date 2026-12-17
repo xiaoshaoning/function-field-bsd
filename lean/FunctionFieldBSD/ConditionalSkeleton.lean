@@ -139,8 +139,8 @@ Assumption `assump:equidim` of the revised Paper 2: every irreducible
 component of `S` has dimension at least `6`.  `h_through` supplies a
 component through `s0`.  See `AUDIT.md`.
 
-The `SameComponent` relation encodes "deform inside the same component of
-`S^{ss}`". -/
+Deformation is required to hold within a common irreducible component of
+`S`, encoded directly via `IsComponent`. -/
 structure Paper2Setup (Moduli : Type*) where
   S : Set Moduli
   E : Set Moduli
@@ -154,7 +154,6 @@ structure Paper2Setup (Moduli : Type*) where
   h_codim_transfer : 12 - dim S ≤ dimSh - basicDim
   s0 : Moduli
   Tate : Moduli → Prop
-  SameComponent : Moduli → Moduli → Prop
   h_dim_mono : ∀ A B : Set Moduli, A ⊆ B → dim A ≤ dim B
   h_s0S : s0 ∈ S
   h_s0E : s0 ∈ E
@@ -166,9 +165,6 @@ structure Paper2Setup (Moduli : Type*) where
   h_purity : ∀ C : Set Moduli, IsComponent C → C ⊆ S → 6 ≤ dim C
   /-- There is a component of `S` through `s0`. -/
   h_through : ∃ C : Set Moduli, IsComponent C ∧ s0 ∈ C ∧ C ⊆ S
-  /-- Elements of the same component are related by `SameComponent`. -/
-  h_same_of_mem : ∀ (C : Set Moduli) (x y : Moduli),
-    x ∈ C → y ∈ C → SameComponent x y
   /-- Every point of `S^{ss}` outside the exceptional locus satisfies Tate
   (Guo--Yang Thm. 4.2(iii) for separable/constant `j`, plus the isotrivial
   case). -/
@@ -176,7 +172,8 @@ structure Paper2Setup (Moduli : Type*) where
   /-- Morrow's deformation theorem (as used in GY Rmk. 4.35): Tate for a
   point `s1` in the same component of `S^{ss}` propagates to `s0`. -/
   h_deform : ∀ s0 s1 : Moduli, s0 ∈ S → s0 ∈ E → s1 ∈ S → s1 ∉ E →
-    SameComponent s0 s1 → Tate s1 → Tate s0
+    (∃ C : Set Moduli, IsComponent C ∧ s0 ∈ C ∧ s1 ∈ C) →
+    Tate s1 → Tate s0
 
 /-- Paper 2, Proposition `prop:codim`: the codimension of `S` in the
 `12`-dimensional moduli is at most `6`. -/
@@ -189,24 +186,24 @@ theorem paper2_codim_M {Moduli : Type*} (P : Paper2Setup Moduli) :
 `E` is not contained in `E`. -/
 theorem paper2_exists_point_outside_exceptional {Moduli : Type*}
     (P : Paper2Setup Moduli) :
-    ∃ C : Set Moduli, P.s0 ∈ C ∧ C ⊆ P.S ∧ 6 ≤ P.dim C ∧
+    ∃ C : Set Moduli, P.IsComponent C ∧ P.s0 ∈ C ∧ C ⊆ P.S ∧ 6 ≤ P.dim C ∧
       ∃ s : Moduli, s ∈ C ∧ s ∉ P.E := by
   obtain ⟨C, hCcomp, hs0C, hCS⟩ := P.h_through
   have hCdim : 6 ≤ P.dim C := P.h_purity C hCcomp hCS
   have hnot : ¬ C ⊆ P.E :=
     not_subset_of_dimension P.dim P.h_dim_mono hCdim P.h_dimE_le
   obtain ⟨s, hsC, hsE⟩ := Set.not_subset.mp hnot
-  exact ⟨C, hs0C, hCS, hCdim, s, hsC, hsE⟩
+  exact ⟨C, hCcomp, hs0C, hCS, hCdim, s, hsC, hsE⟩
 
 /-- Paper 2 Theorem `thm:main2` for the point `s0`, conditional on
 `Paper2Setup`. -/
 theorem paper2_main {Moduli : Type*} (P : Paper2Setup Moduli) : P.Tate P.s0 := by
-  obtain ⟨C, hs0C, hCS, _hCdim, s1, hs1C, hs1E⟩ :=
+  obtain ⟨C, hCcomp, hs0C, hCS, _hCdim, s1, hs1C, hs1E⟩ :=
     paper2_exists_point_outside_exceptional P
   have hs1S : s1 ∈ P.S := hCS hs1C
   have hTate1 : P.Tate s1 := P.h_tate_complement s1 hs1S hs1E
   exact P.h_deform P.s0 s1 P.h_s0S P.h_s0E hs1S hs1E
-    (P.h_same_of_mem C P.s0 s1 hs0C hs1C) hTate1
+    ⟨C, hCcomp, hs0C, hs1C⟩ hTate1
 
 /-! ## Paper 3: `finite_height.tex` -/
 
