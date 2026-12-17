@@ -51,3 +51,6 @@ public import FunctionFieldBSD
 #print axioms FunctionFieldBSD.ConditionalOnOutside.paper2_codim_transfer_of_fiber
 #print axioms FunctionFieldBSD.exists_not_mem_of_finrank_lt
 #print axioms FunctionFieldBSD.kummer_linear_core
+#print axioms FunctionFieldBSD.KummerLinearModel.exists_nonzero_class
+#print axioms FunctionFieldBSD.ConditionalOnOutside.paper1_kummer_of_standard
+#print axioms FunctionFieldBSD.ConditionalOnOutside.paper1_uniform_bound_of_finite_family

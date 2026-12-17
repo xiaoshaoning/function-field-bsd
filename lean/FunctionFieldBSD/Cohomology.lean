@@ -66,4 +66,19 @@ theorem kummer_linear_core {K V W : Type*} [Field K]
   obtain ⟨c, hc⟩ := exists_not_mem_of_finrank_lt A hlt
   exact ⟨c, hc, kummer_nonzero_image f A hker hc⟩
 
+/-- A concrete abstract model of the Kummer linear-algebra data over `ℚ`. -/
+structure KummerLinearModel where
+  n : ℕ
+  m : ℕ
+  pic : Submodule ℚ (Fin n → ℚ)
+  kummer : (Fin n → ℚ) →ₗ[ℚ] (Fin m → ℚ)
+  hker : LinearMap.ker kummer = pic
+  hlt : Module.finrank ℚ pic < Module.finrank ℚ (Fin n → ℚ)
+
+/-- Every `KummerLinearModel` has a class with nonzero Kummer image. -/
+theorem KummerLinearModel.exists_nonzero_class (k : KummerLinearModel) :
+    ∃ c : Fin k.n → ℚ, k.kummer c ≠ 0 := by
+  obtain ⟨c, _, hc⟩ := kummer_linear_core k.kummer k.pic k.hker k.hlt
+  exact ⟨c, hc⟩
+
 end FunctionFieldBSD

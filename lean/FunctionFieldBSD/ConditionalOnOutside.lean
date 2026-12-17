@@ -20,6 +20,7 @@ machine-visible.  See `VERIFICATION.md` for the field-by-field provenance.
 module
 
 public import FunctionFieldBSD.ConditionalSkeleton
+public import FunctionFieldBSD.Cohomology
 
 @[expose] public section
 
@@ -49,8 +50,12 @@ structure Paper1Outside (Surface : Type*) (D : Paper1Data Surface) where
   h_artin_construct : ∀ (X : Surface) (ℓ : ℕ), D.Supersingular X → 2 ≤ ℓ →
     D.BrauerTorsion X ℓ → ∀ ν : ℕ, ∃ Y : Surface,
       D.InFamily Y ∧ D.jacobian Y = D.jacobian X ∧ D.period Y = ℓ ^ ν
-  h_uniform_bound : ∃ N : ℕ, ∀ Y : Surface, D.InFamily Y → D.Supersingular Y →
-    0 < D.multisectionDegree Y ∧ D.multisectionDegree Y < N
+  h_per_surface_bound : ∀ Y : Surface, D.InFamily Y → D.Supersingular Y →
+    ∃ N_Y : ℕ, 0 < D.multisectionDegree Y ∧ D.multisectionDegree Y < N_Y
+  familySize : ℕ
+  familySurj : Fin familySize → Surface
+  h_family_surj : ∀ Y : Surface, D.InFamily Y → D.Supersingular Y →
+    ∃ i : Fin familySize, familySurj i = Y
   h_period_dvd_index : ∀ Y : Surface, D.period Y ∣ D.index Y
   h_index_dvd_degree : ∀ Y : Surface, D.index Y ∣ D.multisectionDegree Y
 
@@ -62,10 +67,59 @@ structure Paper1Local (Surface : Type*) (D : Paper1Data Surface) where
   formalHeight : Surface → ENat
   h_supersingular_iff : ∀ X : Surface,
     D.Supersingular X ↔ formalHeight X = ⊤
-  h_kummer : ∀ X : Surface, D.rho X < D.b2 X →
-    ∃ ℓ : ℕ, 2 ≤ ℓ ∧ D.BrauerTorsion X ℓ
+  h_kummer_std : ∀ X : Surface, D.rho X < D.b2 X →
+    ∃ (ℓ : ℕ) (k : KummerLinearModel),
+      2 ≤ ℓ ∧ ((∃ c : Fin k.n → ℚ, k.kummer c ≠ 0) → D.BrauerTorsion X ℓ)
   h_jacobian_height : ∀ X : Surface,
     formalHeight (D.jacobian X) = formalHeight X
+
+/-- The uniform bounded-multisection statement is derived from the per-surface
+bound and the finite parametrization of the family. -/
+theorem paper1_uniform_bound_of_finite_family {Surface : Type*}
+    (D : Paper1Data Surface) (O : Paper1Outside Surface D) :
+    ∃ N : ℕ, ∀ Y : Surface, D.InFamily Y → D.Supersingular Y →
+      0 < D.multisectionDegree Y ∧ D.multisectionDegree Y < N := by
+  classical
+  let N_of : Surface → ℕ := fun Y =>
+    if h : D.InFamily Y ∧ D.Supersingular Y then
+      Classical.choose (O.h_per_surface_bound Y h.1 h.2)
+    else 0
+  have hN_of_eq : ∀ Y (hYin : D.InFamily Y) (hYsup : D.Supersingular Y),
+      N_of Y = Classical.choose (O.h_per_surface_bound Y hYin hYsup) := by
+    intro Y hYin hYsup
+    simp only [N_of]
+    rw [dif_pos (show D.InFamily Y ∧ D.Supersingular Y from ⟨hYin, hYsup⟩)]
+  have hN_of_pos : ∀ Y, D.InFamily Y → D.Supersingular Y →
+      0 < D.multisectionDegree Y := by
+    intro Y hYin hYsup
+    exact (Classical.choose_spec (O.h_per_surface_bound Y hYin hYsup)).1
+  have hN_of_lt : ∀ Y, D.InFamily Y → D.Supersingular Y →
+      D.multisectionDegree Y < N_of Y := by
+    intro Y hYin hYsup
+    rw [hN_of_eq Y hYin hYsup]
+    exact (Classical.choose_spec (O.h_per_surface_bound Y hYin hYsup)).2
+  let b : Fin O.familySize → ℕ := fun i => N_of (O.familySurj i)
+  refine ⟨Finset.univ.sup b + 1, ?_⟩
+  intro Y hYin hYsup
+  obtain ⟨i, hi⟩ := O.h_family_surj Y hYin hYsup
+  constructor
+  · exact hN_of_pos Y hYin hYsup
+  · have hlt : D.multisectionDegree Y < b i := by
+      rw [← hi]
+      exact hN_of_lt (O.familySurj i) (by simpa [hi] using hYin) (by simpa [hi] using hYsup)
+    have hle : b i ≤ Finset.univ.sup b :=
+      Finset.le_sup (f := b) (Finset.mem_univ i)
+    omega
+
+/-- The Kummer step follows from the standard linear-algebra model and the
+zero-implication to `Br(X)[ℓ]`. -/
+theorem paper1_kummer_of_standard {Surface : Type*}
+    (D : Paper1Data Surface) (L : Paper1Local Surface D) :
+    ∀ X : Surface, D.rho X < D.b2 X →
+      ∃ ℓ : ℕ, 2 ≤ ℓ ∧ D.BrauerTorsion X ℓ := by
+  intro X hlt
+  obtain ⟨ℓ, k, hℓ, himp⟩ := L.h_kummer_std X hlt
+  exact ⟨ℓ, hℓ, himp k.exists_nonzero_class⟩
 
 /-- Supersingularity is invariant under the Jacobian minimal model, derived
 from equality of formal Brauer heights. -/
@@ -97,9 +151,9 @@ def paper1SetupOf {Surface : Type*} (D : Paper1Data Surface)
   h_kato_trihan := O.h_kato_trihan
   h_supersingular_jacobian := paper1_supersingular_jacobian_of_height D L
   h_torsor_jacobian := fun _ _ h => h
-  h_kummer := L.h_kummer
+  h_kummer := paper1_kummer_of_standard D L
   h_artin_construct := O.h_artin_construct
-  h_uniform_bound := O.h_uniform_bound
+  h_uniform_bound := paper1_uniform_bound_of_finite_family D O
   h_period_dvd_index := O.h_period_dvd_index
   h_index_dvd_degree := O.h_index_dvd_degree
 
