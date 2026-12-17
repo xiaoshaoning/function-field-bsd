@@ -55,14 +55,29 @@ structure Paper1Outside (Surface : Type*) (D : Paper1Data Surface) where
   h_period_dvd_index : ∀ Y : Surface, D.period Y ∣ D.index Y
   h_index_dvd_degree : ∀ Y : Surface, D.index Y ∣ D.multisectionDegree Y
 
-/-- Paper 1 paper-local geometric hypotheses not yet formalised in Mathlib. -/
+/-- Paper 1 paper-local geometric hypotheses not yet formalised in Mathlib.
+The supersingularity/Jacobian statement is reduced to equality of formal
+Brauer heights (`h_jacobian_height`), matching the content of `lem:jacobian`. -/
 structure Paper1Local (Surface : Type*) (D : Paper1Data Surface) where
+  /-- Height of the formal Brauer group (∞ is `⊤`). -/
+  formalHeight : Surface → ENat
+  h_supersingular_iff : ∀ X : Surface,
+    D.Supersingular X ↔ formalHeight X = ⊤
   h_kummer : ∀ X : Surface, D.rho X < D.b2 X →
     ∃ ℓ : ℕ, 2 ≤ ℓ ∧ D.BrauerTorsion X ℓ
-  h_supersingular_jacobian : ∀ X : Surface,
-    D.Supersingular X ↔ D.Supersingular (D.jacobian X)
+  h_jacobian_height : ∀ X : Surface,
+    formalHeight (D.jacobian X) = formalHeight X
   h_torsor_jacobian : ∀ X Y : Surface, D.TorsorInFamily Y X →
     D.jacobian Y = D.jacobian X
+
+/-- Supersingularity is invariant under the Jacobian minimal model, derived
+from equality of formal Brauer heights. -/
+theorem paper1_supersingular_jacobian_of_height {Surface : Type*}
+    (D : Paper1Data Surface) (L : Paper1Local Surface D) :
+    ∀ X : Surface, D.Supersingular X ↔ D.Supersingular (D.jacobian X) := by
+  intro X
+  rw [L.h_supersingular_iff X, L.h_supersingular_iff (D.jacobian X),
+    L.h_jacobian_height X]
 
 /-- Assemble the full `Paper1Setup` from its outside and local parts. -/
 def paper1SetupOf {Surface : Type*} (D : Paper1Data Surface)
@@ -83,7 +98,7 @@ def paper1SetupOf {Surface : Type*} (D : Paper1Data Surface)
   h_rho_le_b2 := O.h_rho_le_b2
   h_tate_of_max := O.h_tate_of_max
   h_kato_trihan := O.h_kato_trihan
-  h_supersingular_jacobian := L.h_supersingular_jacobian
+  h_supersingular_jacobian := paper1_supersingular_jacobian_of_height D L
   h_torsor_jacobian := L.h_torsor_jacobian
   h_kummer := L.h_kummer
   h_artin_construct := O.h_artin_construct
@@ -130,10 +145,24 @@ structure Paper2Outside (Moduli : Type*) (D : Paper2Data Moduli) where
     (∃ C : Set Moduli, D.IsComponent C ∧ s0 ∈ C ∧ s1 ∈ C) →
     D.Tate s1 → D.Tate s0
 
-/-- Paper 2 paper-local hypotheses: codimension transfer and equidimensionality. -/
+/-- Paper 2 paper-local hypotheses, reduced to the geometric fibre-dimension
+data: `fibreDim` is the generic fibre dimension of the period morphism, `12 =
+dimSh + fibreDim`, and the preimage has dimension at least `basicDim +
+fibreDim`. -/
 structure Paper2Local (Moduli : Type*) (D : Paper2Data Moduli) where
-  h_codim_transfer : 12 - D.dim D.S ≤ D.dimSh - D.basicDim
+  fibreDim : ℕ
+  h_dimM : 12 = D.dimSh + fibreDim
+  h_preimage_dim : D.basicDim + fibreDim ≤ D.dim D.S
   h_purity : ∀ C : Set Moduli, D.IsComponent C → C ⊆ D.S → 6 ≤ D.dim C
+
+/-- The codimension transfer (`prop:codim`) follows from the fibre-dimension
+data in `Paper2Local`. -/
+theorem paper2_codim_transfer_of_fiber {Moduli : Type*} (D : Paper2Data Moduli)
+    (L : Paper2Local Moduli D) :
+    12 - D.dim D.S ≤ D.dimSh - D.basicDim := by
+  have h1 := L.h_dimM
+  have h2 := L.h_preimage_dim
+  omega
 
 /-- Assemble the full `Paper2Setup` from its outside and local parts. -/
 def paper2SetupOf {Moduli : Type*} (D : Paper2Data Moduli)
@@ -146,7 +175,7 @@ def paper2SetupOf {Moduli : Type*} (D : Paper2Data Moduli)
   basicDim := D.basicDim
   h_dimSh := O.h_dimSh
   h_basicDim := O.h_basicDim
-  h_codim_transfer := L.h_codim_transfer
+  h_codim_transfer := paper2_codim_transfer_of_fiber D L
   s0 := D.s0
   Tate := D.Tate
   h_dim_mono := O.h_dim_mono

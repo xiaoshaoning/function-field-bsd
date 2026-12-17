@@ -55,7 +55,8 @@ lake build FunctionFieldBSD.Lattice
 | `lean/FunctionFieldBSD/Period.lean` | Period `∣` index `∣` multisection degree; `ℓ^ν` grows unboundedly (`n+1 ≤ ℓ^n` for `ℓ ≥ 2`); impossibility of a uniform multisection degree bound when torsors of every order `ℓ^ν` exist. |
 | `lean/FunctionFieldBSD/Weight.lean` | Weight-one Frobenius invariance contradicts triviality over a finite field with `q > 1`; `finrank NS = finrank H² ⇒ NS = H²` (Tate conclusion from `ρ = b₂`). |
 | `lean/FunctionFieldBSD/PaperStatements.lean` | Paper-level named assemblies of the above lemmas, including the basis-form statement of unimodularity of `Λ^⊥` (Paper 2/3 `lem:unimodular`). |
-| `lean/FunctionFieldBSD/ConditionalOnOutside.lean` | Splits the Paper 1/2 hypotheses into `Outside` structures (standard/cited outside-paper inputs) and `Local` structures (remaining paper-local geometric inputs), and proves `Outside + Local ⇒ conclusions` via `paper1_main_outside_local`, `paper1_bsd_outside_local`, `paper2_codim_M_outside_local`, `paper2_main_outside_local`. |
+| `lean/FunctionFieldBSD/Cohomology.lean` | Linear-algebra cores of cohomological steps: `kummer_nonzero_image` (kernel/image exactness) and `finrank_eq_of_equiv_prod_subsingleton` (Leray decomposition with vanishing summand). |
+| `lean/FunctionFieldBSD/ConditionalOnOutside.lean` | Splits the Paper 1/2 hypotheses into `Outside` structures (standard/cited outside-paper inputs) and `Local` structures (remaining paper-local geometric inputs). Paper 1 supersingularity invariance is derived from formal-Brauer-height equality (`paper1_supersingular_jacobian_of_height`); Paper 2 codimension transfer is derived from fibre-dimension data (`paper2_codim_transfer_of_fiber`). Proves `Outside + Local ⇒ conclusions`. |
 | `lean/FunctionFieldBSD/ConditionalSkeleton.lean` | Conditional proof skeletons for Papers 1–3: every external input is an explicit field of a `Setup` structure (no axioms), and the internal deductions to the main conclusions and BSD corollaries are proved. Paper 1 separates the Kummer step (`h_kummer` with `BrauerTorsion`) from Artin’s construction (`h_artin_construct`), includes the Jacobian-model/torsor supersingularity step (`paper1_torsor_supersingular`), and applies the uniform bound on the supersingular subfamily. Paper 2 derives `codim_M S^ss ≤ 6` via `paper2_codim_M` from the basic-locus dimension arithmetic and makes equidimensionality/purity an explicit hypothesis (`IsComponent`, `h_purity`, `h_through`). |
 | `lean/Audit.lean` | `#print axioms` audit of the headline declarations. |
 
@@ -119,7 +120,7 @@ following separates external inputs from paper-local geometric inputs.
 | `h_kato_trihan` | outside paper: Kato–Trihan |
 | `h_kummer` | **paper-local** `lem:kummer` (uses standard Leray, weight purity, Tsen, `Br(C)=0`) |
 | `h_artin_construct` | outside input: Artin Thm. 1.7 / ASD §5, plus supersingularity of torsors |
-| `h_supersingular_jacobian` | **paper-local** `lem:jacobian` (adaptation of Artin 1974 §2) |
+| `h_jacobian_height` + `h_supersingular_iff` | **paper-local** `lem:jacobian` reduced to equality of formal Brauer heights; `h_supersingular_jacobian` is derived in Lean |
 | `h_torsor_jacobian` | **paper-local** torsor/Jacobian geometry |
 | `h_uniform_bound` | outside input: ASD Lemma 5.18 + Borel §5(b) + Artin Lemma 1.6; paper-local uniform finite-family step |
 | `h_period_dvd_index` | standard torsor period–index divisibility |
@@ -132,7 +133,7 @@ following separates external inputs from paper-local geometric inputs.
 | `h_dim_mono` | standard monotonicity of dimension |
 | `h_s0S`, `h_s0E` | setup of the exceptional case |
 | `dimSh`, `basicDim`, `h_dimSh`, `h_basicDim` | outside input: basic-locus dimension formula (Ogus / Spec / PRJ) |
-| `h_codim_transfer` | **paper-local** `prop:codim` (period-morphism fibre dimension and GY extended period morphisms) |
+| `h_dimM`, `h_preimage_dim` (via `fibreDim`) | **paper-local** `prop:codim` fibre-dimension data; `h_codim_transfer` is derived in Lean by `paper2_codim_transfer_of_fiber` |
 | `h_dimE_le` | outside input: GY Cor. 2.24 + dimension arithmetic |
 | `IsComponent`, `h_through` | standard decomposition into irreducible components |
 | `h_purity` | **paper-local / explicit assumption** `assump:equidim` (transfer of NVW purity to `M`) |
