@@ -42,7 +42,7 @@ This audit covers the three papers in this repository:
 | 1 | Artin (1.7) and Lemma (1.6) verified against Artin 1974; ASD Lemma 5.18 confirmed indirectly: Artin cites it for the per-`K3` bound. Paper 1’s statement for arbitrary smooth projective surfaces with indefinite NS is a generalization not verbatim in Artin’s quote and still merits checking. | **Partially verified** |
 | 2 | All GY theorem numbers checked (`Prop. 2.8`, `Thm. 2.22`, `Prop. 2.23`, `Cor. 2.24`, `Thm. 3.4`, `Thm. 4.2`, `Constr. 4.31`, `Thm. 4.33`, `Rmk. 4.35`) match v2. | Verified |
 | 2 | `thm:crys` cites only GY Thm. 3.4 (period morphism); the crystalline F-crystal comparison is GY **Prop. 3.11**. The `(-1)` twist in Prop. 3.11 must be tracked. | **Citation incompleteness** |
-| 2 | The assertion that a component of `S^{ss}` meeting `E` has dimension `≥ 6` needs equidimensionality/purity. The revised text isolates the transfer through the extended period morphism as explicit Assumption `assump:equidim`, matching the Lean `Paper2Setup.h_purity`. | **Isolated as explicit hypothesis** |
+| 2 | The assertion that a component of `S^{ss}` meeting `E` has dimension `≥ 6` needs equidimensionality/purity. The revised text isolates the transfer through the extended period morphism as explicit Assumption `assump:equidim`, matching Lean `Paper2Local.h_equidim` (with `h_purity` derived in `paper2SetupOf`). | **Isolated as explicit hypothesis** |
 | 2 | `D^-` is used in the proof but never defined in Paper 2; it is defined in GY Set-up 4.1 (`D^- = D \setminus D^+`). | **Minor omission** |
 | 2 | `G = SO(Λ^⊥)` and `dim M = 12`, `dim E ≤ 4`, `codim E ≥ 8`, signature and Schur-complement/unimodularity computations check out. | Verified |
 | 3 | IIK theorem numbers (`Thm. 1.1`, `Thm. 1.7`, `Thm. 7.1`, `Cor. 7.8`, `Prop. 7.7(4)`, `Prop. 8.2(2)`, `Def. 8.1`, `Lem. 8.3`, `Lem. 9.6`, `Thm. 9.7`, `Props. 9.1, 9.3`, `Prop. 5.2`, `Prop. 6.4`) match IIK v2. | Verified |
@@ -297,15 +297,18 @@ The following manuscript and Lean changes were made in response to the findings 
   finite étale cover and to cite GY `Thm. 3.4 and Prop. 3.11` including the `(-1)` twist, with
   boundary handled by GY’s extended period morphisms (§1.2 Case `D^-` and §4); isolated the
   purity/equidimensionality transfer as explicit Assumption `assump:equidim` and used it in
-  `prop:codim` and `thm:main2`; updated the input table, README conditionality table, and
-  `Paper2Setup` (`IsComponent`, `h_purity`, `h_through`).
+  `prop:codim` and `thm:main2`; updated the input table, README conditionality table, and the
+  Lean `Paper2Outside`/`Paper2Local` split (`IsComponent`, `h_through`, `h_equidim`, derived
+  `h_purity`).
 - **Paper 3:** rewrote the IIK generality paragraph to state IIK's actual rank-22/21 lattice
   data and the required rank-12 parity/self-duality check; corrected the GY citations to
   `Prop. 3.11` (and the IIK `Prop. 6.6` decomposition reference); added the rank-12 trace
   scaling detail; fixed `Props. 9.1 and 9.3`; updated the input table.
 - **All papers:** corrected `deg(R¹π_*O_X)=1` to `deg((R¹π_*O_X)^∨)=1`.
-- **Lean:** `ConditionalSkeleton.lean` now matches the corrected Paper 1 statement and retains
-  the explicit component/purity hypothesis for Paper 2.
+- **Lean:** `ConditionalSkeleton.lean` matches the corrected Paper 1 statement and retains the
+  explicit component/purity hypothesis for Paper 2; `ConditionalOnOutside.lean` separates
+  outside-paper inputs from the remaining local geometry; `Cohomology.lean` adds Kummer/Leray
+  linear algebra; `LEAN_PACKAGES.md` surveys available packages.
 
 Remaining unverified full-text items (retrieval attempted unsuccessfully):
 Artin–Swinnerton-Dyer (Lemma 5.18 is confirmed indirectly through Artin 1974, but the

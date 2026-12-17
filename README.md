@@ -41,7 +41,8 @@ bundle: `arxiv/finite_height.zip`.
 | 3. Finite height at `p = 2, 3` | Conditional | A port of the Ito–Ito–Koshikawa (IIK) lifting theorem from K3 surfaces to the case `p_g = q = 1`. |
 
 Only paper 1 is unconditional. Papers 2 and 3 state their inputs explicitly in
-their abstracts and input tables.
+their abstracts and input tables. Paper 3 is currently being revised in
+`D:\projects\BSD`; the copy in this repository is provisional.
 
 ## Abstracts
 
@@ -93,20 +94,39 @@ their abstracts and input tables.
 
 A Lean 4 project lives under `lean/` and checks the elementary,
 arithmetic, lattice-theoretic, dimension-theoretic, period-index, and
-weight-theoretic parts of all three papers. Build and audit with:
+weight-theoretic parts of all three papers, together with conditional proof
+skeletons for Papers 1–2. Build and audit with:
 
 ```bash
 cd lean
 ./verify.sh
 ```
 
-Current scope: no `sorry` and no custom axioms in the checked fragment;
-every audited theorem depends only on Lean's standard axioms. The deep
-geometric inputs (Artin, Artin--Swinnerton-Dyer, Borel, Guo--Yang,
-purity/NVW, basic-locus dimension, IIK, Mazur--Ogus, Lefschetz (1,1),
-Kato--Trihan, etc.) are not in Mathlib and are recorded as external in
-`VERIFICATION.md`, which contains the complete paper-by-paper coverage
-ledger.
+### Verification status
+
+**Last run:** 2026-12-18.
+
+- `cd lean && ./verify.sh` — **PASSED**.
+  - No `sorry`; no project-specific axioms.
+  - All audited theorems depend only on Lean's standard axioms
+    (`propext`, `Classical.choice`, `Quot.sound`).
+- `python arxiv/check_submission.py` — **PASS** for all three bundles
+  (`submission-ready`).
+
+| Paper | Lean status | Remaining explicit inputs |
+|---|---|---|
+| **1. Supersingular** | Arithmetic, lattice/signature, Schur-complement unimodularity, closedness, Kummer linear algebra, period–index contradiction, finite-family uniform bound, and conditional main/BSD theorems (`paper1_main_outside_local`, `paper1_bsd_outside_local`) are checked. | `Paper1Local`: `h_kummer_ℓ`, `h_kummer_br`, `h_jacobian_group`; plus `Paper1Outside` fields. ASD Lemma 5.18 is confirmed indirectly via Artin 1974; Borel §5(b) is unverified full-text. |
+| **2. Exceptional cases** | Signature/codimension/dimension arithmetic, component-avoidance step, codim-transfer and component-dimension derivations, and conditional main theorem (`paper2_main_outside_local`, `paper2_codim_M_outside_local`) are checked. | `Paper2Local`: period-morphism fibre-dimension data (`fibreDim`, `h_dimM`, `h_preimage_dim`) and equidimensionality `h_equidim` (Assumption `assump:equidim`); plus `Paper2Outside` fields. |
+| **3. Finite height** | Arithmetic/lattice/Clifford/trace data and logical skeleton (`paper3_main`, `paper3_bsd`) are checked. | Entire IIK port/geometric lift remains an outside hypothesis; manuscript is provisional pending revision in `D:\projects\BSD`. |
+
+The exact outside/local boundary is machine-visible in
+`lean/FunctionFieldBSD/ConditionalOnOutside.lean`. Thus Papers 1–2 are
+**Lean-verified conditional on `Outside + Local` hypotheses**, not yet
+conditional on the cited outside papers alone. No existing Lean package
+eliminates the remaining local geometry (`LEAN_PACKAGES.md`).
+
+See `VERIFICATION.md` for the full paper-by-paper ledger and field
+provenance, and `AUDIT.md` for the citation/internal-deduction audit.
 
 ## Files
 
